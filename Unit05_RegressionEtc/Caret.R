@@ -1,3 +1,5 @@
+#CLAUDE>> Lines tagged "#CLAUDE>>" were written by Claude (an AI); lines tagged
+#CLAUDE>> "#DAN>>" were written by Dan. These are learning suggestions only.
 library(caret)
 library(dplyr)
 library(ggplot2)
@@ -84,6 +86,10 @@ cv_rmse <- function(data, fit_model, num_folds=10, seed=123) {
 # gonna fitting on random forest and bagging
 
 # random forest
+#CLAUDE>> ISSUE: rf and bagging are fitted here outside caret, with your own 10-fold cv, while the
+#CLAUDE>> ISSUE: three new models go through caret with 5-fold cv, so `restab` below has three rows and
+#CLAUDE>> ISSUE: the old and new models are never compared on the same folds. Put "rf" and "treebag"
+#CLAUDE>> ISSUE: in `model_names` and the loop does all five, with SDs, in one table.
 rf_mod <-randomForest::randomForest(log10_range_size~.,data=train_set,ntree=1000,importance=TRUE)
 rf_mod
 
@@ -101,6 +107,10 @@ r2_rf
 # [1] 0.9771248
 
 # bagging
+#CLAUDE>> ISSUE: `minsplit=1` again (see MyRegressionTrees.R): every one of the 500 bagged trees is a
+#CLAUDE>> ISSUE: root node, which is why the oob error 0.5885 equals the sd of `log10_range_size`
+#CLAUDE>> ISSUE: (0.587) and R2 is 0. `predict(bagging_mod)` with no newdata returns oob predictions,
+#CLAUDE>> ISSUE: so 0.588 is an oob rmse, not within-sample. `minsplit=2` fixes both numbers.
 bagging_mod <- ipred::bagging(log10_range_size~.,data=train_set,nbagg=500,coob=TRUE,
   control=rpart.control(cp=0,minsplit=1,xval=0))
 
@@ -132,6 +142,11 @@ cv_rmse_bagging <- cv_rmse(
   control=rpart.control(cp=0,minsplit=1,xval=0))
 )
 cv_rmse_bagging
+#CLAUDE>> THINK: Your instinct that something was wrong is right. Refitting your rf on one fold from
+#CLAUDE>> THINK: a clean session I get about 0.22, not 2.7. 2.7 is roughly mean genome size (3.5) minus
+#CLAUDE>> THINK: mean range size (0.9): what the Day 1 `cv_rmse`, which compares with
+#CLAUDE>> THINK: `log10_2C_genome.size`, gives if it was still in your workspace when this ran.
+#CLAUDE>> THINK: Restart R before a run, or `rm(list = ls())` at the top, and this goes away.
 # [1] 2.709853 
 # ok it's so bad, we kinda expect out of sample will be worse than within sample
 # but to me it's worse than I expected. Is bagging that bad for this type of cross validation, or I did something wrong here
@@ -168,6 +183,10 @@ model_names <- c("krlsPoly","pcaNNet","lars2")
 
 
 # Different tuning effort for each model - go with 5 so it wont take long
+#CLAUDE>> THINK: These are backwards: krlsPoly has two tuning parameters and gets 2, pcaNNet has
+#CLAUDE>> THINK: three and gets 5, lars2 has one and gets 5. The spec's idea is that more parameters
+#CLAUDE>> THINK: need a bigger grid, so 2 for krlsPoly means 2 x 2 = 4 combinations for a two-
+#CLAUDE>> THINK: dimensional search. Runtime is a fair reason, but say so.
 tune_lengths <- c(
   # icr = 5,
   krlsPoly=2, # tuning twice for krlsPoly only
@@ -182,6 +201,8 @@ model_results <- list()
 tc<-trainControl(method="cv",number=5) # cross validation 5 fold
 
 for (model_name in model_names) {
+  #CLAUDE>> GOOD: `set.seed(103)` immediately before each `train()` gives every model the same five
+  #CLAUDE>> GOOD: folds, which is what makes `restab` a fair comparison.
   set.seed(103)
 
   cat("\nFitting model:", model_name, "\n")
@@ -191,6 +212,8 @@ for (model_name in model_names) {
     method = model_name,
     trControl = tc,
     tuneLength = tune_lengths[model_name],
+    #CLAUDE>> NOTE: The argument is `preProcess` (capital P); misspelled, caret silently ignored it, which
+    #CLAUDE>> NOTE: may be why it seemed to make icr fail. pcaNNet and krlsPoly both want scaled inputs.
     # preprocess=c("center", "scale"), # preprocess make icr fail - skip it
     metric = "RMSE" # go with RMSE for validation
   )
@@ -240,6 +263,10 @@ modelLookup("lars2")
 
 # gonna tune it with step
 # pass the tuning grid 
+#CLAUDE>> GOOD: Bigger grid, same best step, no change, judged against the SD: exactly what the
+#CLAUDE>> GOOD: spec asked. One thought: step 23 of 25 means lars is keeping nearly every predictor,
+#CLAUDE>> GOOD: i.e. it is close to plain `lm`. An `lm` row in your table would show whether the
+#CLAUDE>> GOOD: new method earns its keep.
 lars2_grid <- expand.grid(step = 1:25) # 25 steps in tuning grid
 # the goal of using step in this lars2 tuning is 
 # we reach one step with the lowest RMSE and the next one has increased RMSE 
@@ -295,6 +322,8 @@ test_r2_lars2
 # > test_r2_lars2
 # [1] 0.6609855
 
+#CLAUDE>> GOOD: Test 0.343 against cv 0.338 with SD 0.010: in line, and you say so. That is the
+#CLAUDE>> GOOD: comparison the spec asked for.
 # slightly worse / higher RMSE in test set vs train set 
 # We expect such, and happily that RMSE does not get that worse
 

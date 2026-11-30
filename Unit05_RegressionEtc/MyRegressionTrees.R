@@ -1,3 +1,5 @@
+#CLAUDE>> Lines tagged "#CLAUDE>>" were written by Claude (an AI); lines tagged
+#CLAUDE>> "#DAN>>" were written by Dan. These are learning suggestions only.
 # predict log10_2C_genome.size
 
 library(dplyr)
@@ -105,6 +107,13 @@ validation_plot <- ggplot(check_default,aes(x=observed, y=predicted)) +
 ggsave("validation_plot.png", validation_plot,dpi=300, width=7, height=6)
 
 ### Full regression tree
+#CLAUDE>> ISSUE: `minsplit=1` makes rpart refuse to split at all (its minbucket becomes 0), so this
+#CLAUDE>> ISSUE: 'full' tree is the root node alone: its rmse of 0.52 is just the sd of the response.
+#CLAUDE>> ISSUE: `minsplit=2` grows the real full tree (about 3300 splits, within-sample rmse 0). The
+#CLAUDE>> ISSUE: overfitting answers below change once that is fixed.
+#DAN>> Claude is right, here, and this appears to be a bug in rpart. I can't imagine the 
+#DAN>> authors of rpart intended for this to happen, but the below command does indeed 
+#DAN>> results in just the root tree. Set minsplit=2 and it works. 
 m_full <- rpart(
   log10_2C_genome.size ~ ., data=train_set, method="anova",
   control=rpart.control(cp=0, minsplit=1))
@@ -167,6 +176,8 @@ full_rmse
 ##### ---- ### 
 
 # actually let me try to put cv test into a function 
+#CLAUDE>> GOOD: Writing cross validation once as a function that takes a fitting function is the
+#CLAUDE>> GOOD: modular move, and it is why the rf and lm cv calls below are two lines each.
 cv_rmse <- function(data, fit_model, num_folds=10, seed=123) {
   # data = train_set
   # fit_model = get the main model here, and it will be a function 
@@ -190,6 +201,9 @@ cv_rmse_default <- cv_rmse(
   train_set,
   fit_model=function(d) rpart(log10_2C_genome.size ~ ., data=d, method="anova")
 )
+#CLAUDE>> THINK: 'A little higher' is one of the three answers the spec asked for. With a real full
+#CLAUDE>> THINK: tree (see above) say which model is better within-sample, which out-of-sample, and
+#CLAUDE>> THINK: what the size of the full tree's gap tells you about overfitting.
 # [1] 0.450298 # a little bit higher than just on train set
 
 cv_rmse_full <- cv_rmse(
@@ -208,6 +222,8 @@ cv_rmse_full <- cv_rmse(
 
 ## improve on single tree
 # gonna try random forest with 1000 trees 
+#CLAUDE>> NOTE: The spec asked you to note the default `mtry` (6 here: 20 predictors / 3) and why it
+#CLAUDE>> NOTE: differs from the classification default of sqrt(p). A sentence under the printout.
 rf_mod <-randomForest::randomForest(log10_2C_genome.size~.,data=train_set,ntree=1000,importance=TRUE)
 
 # let's get our oob err 
@@ -240,6 +256,10 @@ r2_rf
 cv_rmse_rf <- cv_rmse(
   train_set,
   # 500 trees to save time
+  #CLAUDE>> ISSUE: This forest predicts `log10_range_size` (copied from Caret.R) while `cv_rmse` compares
+  #CLAUDE>> ISSUE: the predictions with `log10_2C_genome.size`, so the number it prints is the gap
+  #CLAUDE>> ISSUE: between two different variables, not a cv error. Change the response here and the
+  #CLAUDE>> ISSUE: cv rmse lands near the oob value (sqrt of 0.178, about 0.42).
   fit_model=function(d) randomForest::randomForest(log10_range_size~.,data=d,ntree=500,importance=TRUE)
 )
 cv_rmse_rf 
@@ -325,6 +345,9 @@ test_r2_rf
 
 
 # Plot predicted against observed values also get the 45 degree line
+#CLAUDE>> ISSUE: This plot uses `train_set` and `default_prediction`, so `test_rf_plot.png` is the
+#CLAUDE>> ISSUE: validation plot again (the two files are byte-identical). `test_set` and
+#CLAUDE>> ISSUE: `testpred_rf` are what you meant.
 check_test <- data.frame(observed=train_set$log10_2C_genome.size, # our observed
              predicted=default_prediction) # our predict genome size
 test_plot <- ggplot(check_test,aes(x=observed, y=predicted)) +
@@ -335,5 +358,9 @@ test_plot <- ggplot(check_test,aes(x=observed, y=predicted)) +
 ggsave("test_rf_plot.png", test_plot,dpi=300, width=7, height=6)
 
 
+#CLAUDE>> THINK: Test rmse 0.44 against which cv number? The rf cv above is broken, but the forest's
+#CLAUDE>> THINK: oob rmse (about 0.42) is a fair stand-in, and the two agree. That is the comparison
+#CLAUDE>> THINK: the spec asked for; 'higher than in the train set' compares to within-sample 0.19,
+#CLAUDE>> THINK: which is the forest checking its own answers.
 ### rmse is higher than in the train set, which kinda expected
 # but also have kinda good amount of r squared
