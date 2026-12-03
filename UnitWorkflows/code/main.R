@@ -1,3 +1,5 @@
+#CLAUDE>> Lines tagged "#CLAUDE>>" were written by Claude (an AI); lines tagged
+#CLAUDE>> "#DAN>>" were written by Dan. These are learning suggestions only.
 library(caret)
 library(dplyr)
 library(ggplot2)
@@ -8,9 +10,16 @@ library(rpart)
 library(ipred)
 
 # directory of results
+#CLAUDE>> ISSUE: nothing creates this folder, so on a fresh copy the run stops at the first saveRDS
+#CLAUDE>> with "cannot open compressed file". Adding
+#CLAUDE>>   if (!dir.exists(res_loc)) dir.create(res_loc)
+#CLAUDE>> here fixes it; with the folder in place the script finishes in 4 seconds.
 res_loc <- "./results/"
 
 # data to examine
+#CLAUDE>> NOTE: the assignment asked for main.R to hold a header and source() calls only, with the
+#CLAUDE>> work in other scripts. For example, this line and the split could move to code/import.R and
+#CLAUDE>> the modelling to code/analysis.R, leaving main.R with two source() lines.
 df <- read.csv("data/data_day1.csv")
 
 # examine data 
@@ -44,6 +53,7 @@ restab[2:4] <- result_lars2$results[bestrow, c("RMSE", "RMSESD", "Rsquared")]
 print("training lars2")
 restab
 # save RDS 
+#CLAUDE>> NOTE: this file and RMSE_lars2_tuning have no extension; ".Rds" tells a reader what they are.
 saveRDS(restab,file=paste0(res_loc,"RMSE_lars2_train"))
 # save the macro of the RMSE and R-square 
 
@@ -98,5 +108,11 @@ test_rmse_lars2
 test_r2_lars2
 
 saveRDS(test_rmse_lars2, file=paste0(res_loc, "test_rmse_lars2.Rds"))
+#CLAUDE>> ISSUE: no line in this script writes NumericResults.tex, so the committed copy was made some
+#CLAUDE>> other way. In it \rsquaretune is 0.019, but the tuned R2 from this code is 0.247 (0.019 is
+#CLAUDE>> the RsquaredSD column). Writing the file here removes that risk, for example:
+#CLAUDE>>   cat(sprintf("\\newcommand{\\rmsetest}{%.3f}\n", test_rmse_lars2),
+#CLAUDE>>       file=paste0(res_loc, "NumericResults.tex"))
+#CLAUDE>> with append=TRUE on each macro after the first.
 saveRDS(test_r2_lars2, file=paste0(res_loc, "test_r2_lars2.Rds"))
 

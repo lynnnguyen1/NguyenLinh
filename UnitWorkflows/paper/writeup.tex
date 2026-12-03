@@ -1,3 +1,5 @@
+%CLAUDE>> Lines tagged "%CLAUDE>>" were written by Claude (an AI); lines tagged
+%CLAUDE>> "%DAN>>" were written by Dan. These are learning suggestions only.
 \documentclass[letterpaper,11pt]{article}
 
 
@@ -22,6 +24,8 @@
 
 %\input{../paper/writeup.tex}
 \externaldocument[SI-]{SI}
+%CLAUDE>> NOTE: after a fresh run this file does not exist (the code does not write it), and latex
+%CLAUDE>> stops with "File not found". With the committed copy put back, the paper compiles.
 \input{../results/NumericResults.tex}
 
 %header material for paper delineated below but not actually run until \maketitle in the main document body
@@ -60,15 +64,23 @@ Genome size has been an important factor of genome. Angiosperm species exhibit a
 that many hypotheses have been proposed to explain the variation. 
 
 \section{Methods}\label{section:methods}
+%CLAUDE>> NOTE: the list asks for at least one citation with a .bib file, and for subsections. Neither
+%CLAUDE>> is here yet. A citation needs an entry in paper/refs.bib, \citep{key} in the text, and
+%CLAUDE>> \bibliographystyle{plainnat} with \bibliography{refs} before \end{document}.
 We use lars2 package from caret to examine relationship between genome size and other factors.
 
 We proposed a model of genome size, that genome size is explainable through range size and bioclimatic variables
+%CLAUDE>> NOTE: \[ ... \] gives an equation with no number, so it cannot be referenced. Using
+%CLAUDE>> \begin{equation} ... \label{eq:model} \end{equation} and then "equation \ref{eq:model}"
+%CLAUDE>> covers both the equation and the automated reference to it.
 \[ \log_{10}(\text{Genome size}) \sim \log_{10}(\text{Range size}) + \text{number of chromosome} + \text{Bioclimatic variables} \]
 
 Here, Genome size is the genome size of species recorded in this dataset and the response variable that we are interested in.
 Range size is the range size of species recorded, number of chromosome is the number of chromosome of that speices, 
 and Bioclimatic variables are reported in SI. 
 
+%CLAUDE>> GOOD: an automated reference into the SI; it printed as "SI section 1". A reference to one
+%CLAUDE>> of your own sections, such as \ref{section:methods}, is also on the list.
 See SI section \ref{SI-SIsect:reiter} for more details on bioclimatic variables.
 
 
@@ -87,6 +99,8 @@ The tuning graph of tuning process is reported here:
 \centering
 \includegraphics[width=0.6\textwidth]{../results/RMSE_dist_lars2.pdf}
 %The caption. Note the numeric result can be used here too.
+%CLAUDE>> NOTE: add \label{fig:tuning} after this caption and write "Fig. \ref{fig:tuning}" in the
+%CLAUDE>> text, in place of "reported here:". The figure itself comes in from results correctly.
 \caption{Tuning steps of lars2 and corresponding RMSE of each step}
 \end{figure}
 
