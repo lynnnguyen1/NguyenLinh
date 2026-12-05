@@ -1,0 +1,182 @@
+### kinda ineffective but let me save the screen printouts here to 
+help making the numericresults.tex file
+also for me keepign track
+
+Training images: (7379, 28, 28, 1)
+Test images: (1734, 28, 28, 1)
+Classes: ['H1', 'H2', 'H3', 'H5', 'H6']
+Label mapping: 0=H1, 1=H2, 2=H3, 3=H5, 4=H6
+Model: "sequential"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃ Layer (type)                         ┃ Output Shape                ┃         Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ flatten (Flatten)                    │ (None, 784)                 │               0 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dense (Dense)                        │ (None, 256)                 │         200,960 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dense_1 (Dense)                      │ (None, 128)                 │          32,896 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dense_2 (Dense)                      │ (None, 5)                   │             645 │
+└──────────────────────────────────────┴─────────────────────────────┴─────────────────┘
+ Total params: 234,501 (916.02 KB)
+ Trainable params: 234,501 (916.02 KB)
+ Non-trainable params: 0 (0.00 B)
+Epoch 1/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 1s 11ms/step - accuracy: 0.4041 - loss: 1.5173 - val_accuracy: 0.4763 - val_loss: 1.3931
+Epoch 2/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 10ms/step - accuracy: 0.4687 - loss: 1.3778 - val_accuracy: 0.4763 - val_loss: 1.3738
+Epoch 3/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 6ms/step - accuracy: 0.4854 - loss: 1.3548 - val_accuracy: 0.4763 - val_loss: 1.5800
+Epoch 4/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 6ms/step - accuracy: 0.4934 - loss: 1.3620 - val_accuracy: 0.4763 - val_loss: 1.3783
+Epoch 5/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 7ms/step - accuracy: 0.4846 - loss: 1.3654 - val_accuracy: 0.4763 - val_loss: 1.3484
+Epoch 6/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 6ms/step - accuracy: 0.4830 - loss: 1.3557 - val_accuracy: 0.4763 - val_loss: 1.3636
+Epoch 7/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 7ms/step - accuracy: 0.4955 - loss: 1.3368 - val_accuracy: 0.4763 - val_loss: 1.3958
+Epoch 8/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 7ms/step - accuracy: 0.4796 - loss: 1.3611 - val_accuracy: 0.4763 - val_loss: 1.4032
+Epoch 9/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 6ms/step - accuracy: 0.4948 - loss: 1.3389 - val_accuracy: 0.4763 - val_loss: 1.3455
+Epoch 10/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 6ms/step - accuracy: 0.4888 - loss: 1.3487 - val_accuracy: 0.4763 - val_loss: 1.3438
+Epoch 11/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 7ms/step - accuracy: 0.4819 - loss: 1.3403 - val_accuracy: 0.4763 - val_loss: 1.3819
+Epoch 12/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 6ms/step - accuracy: 0.4887 - loss: 1.3456 - val_accuracy: 0.4763 - val_loss: 1.3452
+Epoch 13/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 6ms/step - accuracy: 0.4878 - loss: 1.3507 - val_accuracy: 0.4763 - val_loss: 1.3423
+Epoch 14/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 6ms/step - accuracy: 0.4846 - loss: 1.3530 - val_accuracy: 0.4763 - val_loss: 1.3514
+Epoch 15/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 7ms/step - accuracy: 0.4901 - loss: 1.3456 - val_accuracy: 0.4763 - val_loss: 1.3733
+Epoch 16/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 6ms/step - accuracy: 0.4810 - loss: 1.3596 - val_accuracy: 0.1064 - val_loss: 1.5750
+Epoch 17/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 7ms/step - accuracy: 0.4441 - loss: 1.3711 - val_accuracy: 0.4763 - val_loss: 1.3471
+Epoch 18/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 7ms/step - accuracy: 0.4801 - loss: 1.3509 - val_accuracy: 0.4763 - val_loss: 1.3645
+Epoch 19/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 6ms/step - accuracy: 0.4918 - loss: 1.3393 - val_accuracy: 0.4763 - val_loss: 1.3789
+Epoch 20/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 6ms/step - accuracy: 0.4877 - loss: 1.3390 - val_accuracy: 0.4763 - val_loss: 1.3835
+Epoch 21/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 7ms/step - accuracy: 0.4835 - loss: 1.3494 - val_accuracy: 0.4763 - val_loss: 1.4227
+Epoch 22/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 6ms/step - accuracy: 0.4765 - loss: 1.3498 - val_accuracy: 0.4770 - val_loss: 1.3484
+Epoch 23/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 7ms/step - accuracy: 0.4806 - loss: 1.3447 - val_accuracy: 0.4770 - val_loss: 1.3536
+Epoch 24/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.4846 - loss: 1.3356 - val_accuracy: 0.4770 - val_loss: 1.3432
+Epoch 25/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.4888 - loss: 1.3394 - val_accuracy: 0.4790 - val_loss: 1.3378
+Epoch 26/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.4835 - loss: 1.3462 - val_accuracy: 0.0915 - val_loss: 1.9020
+Epoch 27/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 7ms/step - accuracy: 0.4410 - loss: 1.3925 - val_accuracy: 0.4804 - val_loss: 1.3363
+Epoch 28/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 7ms/step - accuracy: 0.4782 - loss: 1.3522 - val_accuracy: 0.0881 - val_loss: 2.1448
+Epoch 29/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 7ms/step - accuracy: 0.4467 - loss: 1.4130 - val_accuracy: 0.4810 - val_loss: 1.3521
+Epoch 30/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 6ms/step - accuracy: 0.4838 - loss: 1.3479 - val_accuracy: 0.4783 - val_loss: 1.3320
+Test loss: 1.3219
+Test accuracy: 0.4839
+Final epoch (30):
+  accuracy: 0.4896
+  loss: 1.3361
+  val_accuracy: 0.4783
+  val_loss: 1.3320
+Model: "sequential_1"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃ Layer (type)                         ┃ Output Shape                ┃         Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ flatten_1 (Flatten)                  │ (None, 784)                 │               0 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dense_3 (Dense)                      │ (None, 256)                 │         200,960 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dropout (Dropout)                    │ (None, 256)                 │               0 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dense_4 (Dense)                      │ (None, 128)                 │          32,896 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dropout_1 (Dropout)                  │ (None, 128)                 │               0 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dense_5 (Dense)                      │ (None, 128)                 │          16,512 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dropout_2 (Dropout)                  │ (None, 128)                 │               0 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dense_6 (Dense)                      │ (None, 5)                   │             645 │
+└──────────────────────────────────────┴─────────────────────────────┴─────────────────┘
+ Total params: 251,013 (980.52 KB)
+ Trainable params: 251,013 (980.52 KB)
+ Non-trainable params: 0 (0.00 B)
+Epoch 1/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.4151 - loss: 1.5276 - val_accuracy: 0.4763 - val_loss: 1.3836
+Epoch 2/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 10ms/step - accuracy: 0.4694 - loss: 1.4008 - val_accuracy: 0.4763 - val_loss: 1.3768
+Epoch 3/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 10ms/step - accuracy: 0.4865 - loss: 1.3705 - val_accuracy: 0.4763 - val_loss: 1.4406
+Epoch 4/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 10ms/step - accuracy: 0.4915 - loss: 1.3823 - val_accuracy: 0.4763 - val_loss: 1.3736
+Epoch 5/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 1s 13ms/step - accuracy: 0.4852 - loss: 1.3695 - val_accuracy: 0.4763 - val_loss: 1.3637
+Epoch 6/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 1s 11ms/step - accuracy: 0.4829 - loss: 1.3658 - val_accuracy: 0.4763 - val_loss: 1.3661
+Epoch 7/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 10ms/step - accuracy: 0.4955 - loss: 1.3443 - val_accuracy: 0.4763 - val_loss: 1.3729
+Epoch 8/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 1s 14ms/step - accuracy: 0.4796 - loss: 1.3635 - val_accuracy: 0.4763 - val_loss: 1.3480
+Epoch 9/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 1s 16ms/step - accuracy: 0.4948 - loss: 1.3480 - val_accuracy: 0.4763 - val_loss: 1.3661
+Epoch 10/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 1s 13ms/step - accuracy: 0.4888 - loss: 1.3559 - val_accuracy: 0.4763 - val_loss: 1.3456
+Epoch 11/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 1s 14ms/step - accuracy: 0.4819 - loss: 1.3490 - val_accuracy: 0.4763 - val_loss: 1.3655
+Epoch 12/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 9ms/step - accuracy: 0.4887 - loss: 1.3456 - val_accuracy: 0.4763 - val_loss: 1.3524
+Epoch 13/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 11ms/step - accuracy: 0.4878 - loss: 1.3542 - val_accuracy: 0.4763 - val_loss: 1.3535
+Epoch 14/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 10ms/step - accuracy: 0.4846 - loss: 1.3527 - val_accuracy: 0.4763 - val_loss: 1.3410
+Epoch 15/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 10ms/step - accuracy: 0.4900 - loss: 1.3435 - val_accuracy: 0.4763 - val_loss: 1.3427
+Epoch 16/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 9ms/step - accuracy: 0.4806 - loss: 1.3519 - val_accuracy: 0.4763 - val_loss: 1.3434
+Epoch 17/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 9ms/step - accuracy: 0.4861 - loss: 1.3480 - val_accuracy: 0.4763 - val_loss: 1.3399
+Epoch 18/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 9ms/step - accuracy: 0.4793 - loss: 1.3474 - val_accuracy: 0.4763 - val_loss: 1.3421
+Epoch 19/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 10ms/step - accuracy: 0.4912 - loss: 1.3332 - val_accuracy: 0.4763 - val_loss: 1.3408
+Epoch 20/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 9ms/step - accuracy: 0.4864 - loss: 1.3359 - val_accuracy: 0.4763 - val_loss: 1.3444
+Epoch 21/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.4818 - loss: 1.3520 - val_accuracy: 0.4763 - val_loss: 1.3464
+Epoch 22/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 7ms/step - accuracy: 0.4747 - loss: 1.3432 - val_accuracy: 0.4763 - val_loss: 1.3420
+Epoch 23/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 7ms/step - accuracy: 0.4774 - loss: 1.3516 - val_accuracy: 0.4763 - val_loss: 1.3411
+Epoch 24/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.4820 - loss: 1.3419 - val_accuracy: 0.4763 - val_loss: 1.3404
+Epoch 25/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 1s 11ms/step - accuracy: 0.4863 - loss: 1.3425 - val_accuracy: 0.4763 - val_loss: 1.3410
+Epoch 26/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 1s 13ms/step - accuracy: 0.4849 - loss: 1.3460 - val_accuracy: 0.4763 - val_loss: 1.3406
+Epoch 27/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 1s 14ms/step - accuracy: 0.4797 - loss: 1.3461 - val_accuracy: 0.4763 - val_loss: 1.3406
+Epoch 28/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 1s 16ms/step - accuracy: 0.4743 - loss: 1.3617 - val_accuracy: 0.4763 - val_loss: 1.3395
+Epoch 29/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 1s 12ms/step - accuracy: 0.4819 - loss: 1.3453 - val_accuracy: 0.4763 - val_loss: 1.3405
+Epoch 30/30
+47/47 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step - accuracy: 0.4800 - loss: 1.3542 - val_accuracy: 0.4763 - val_loss: 1.3403
+Test loss: 1.3230
+Test accuracy: 0.4833
+Final epoch (30):
+  accuracy: 0.4850
+  loss: 1.3440
+  val_accuracy: 0.4763
+  val_loss: 1.3403
+
+=> model 2 has higher accuracy than model 3, marginally 

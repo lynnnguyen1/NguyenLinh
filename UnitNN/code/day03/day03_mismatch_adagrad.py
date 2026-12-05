@@ -1,0 +1,72 @@
+'''
+Make a new script to visualize cases of mismatches in day 3 of gleu cnn  
+also check the misclassified cases
+GELU CNN trained with Adagrad has the highest accuracy with validation, but not 100%
+so let us check where it did not perform well
+
+(also debating if we should have FTRL, which has highest accuracy in test set (but not validation) or this adagrad)
+
+'''
+import os
+os.environ["KERAS_BACKEND"] = "torch"  # must come before importing keras
+
+from pathlib import Path
+import sys
+import time # for comparing performance
+
+import keras
+from keras import layers
+import numpy as np
+import matplotlib.pyplot as plt
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from supplemental_code import history_summary, plot_history
+
+unit_dir = Path(__file__).resolve().parents[2]
+data_file = unit_dir / "data" / "fungi_preprocessed.npz"
+res_dir = unit_dir / "results" / "day03_fungi"
+res_dir.mkdir(parents=True, exist_ok=True)
+
+with np.load(data_file) as data:
+    x_train = data["x_train"]
+    y_train = data["y_train"]
+    x_test = data["x_test"]
+    y_test = data["y_test"]
+    class_names = data["class_names"].tolist()
+    image_shape = tuple(int(dimension) for dimension in data["image_shape"])
+
+print(f"Training images: {x_train.shape}")
+print(f"Test images: {x_test.shape}")
+print(f"Image shape: {image_shape}")
+print(f"Classes: {class_names}")
+print("Label mapping: "
+    + ", ".join(f"{label}={name}" for label, name in enumerate(class_names))
+)
+
+## load in the trained model 
+model_adagrad = keras.models.load_model(res_dir/"gelu_adagrad.keras")
+model_adagrad.summary()
+
+predictions = model_adagrad.predict(x_test, verbose=0).argmax(axis=1)
+true_labels = y_test.ravel()
+errors = np.flatnonzero(predictions != true_labels)
+sample = np.random.default_rng(42).choice(
+    errors, size=min(50, errors.size), replace=False
+)
+
+fig, axes = plt.subplots(5, 10, figsize=(10, 5.65), layout="constrained")
+for ax in axes.flat:
+    ax.set_axis_off()
+for ax, i in zip(axes.flat, sample):
+    ax.imshow(
+        x_test[i, :, :, 0],
+        cmap="gray",
+        vmin=0,
+        vmax=1,
+        interpolation="nearest",)
+    true_class = class_names[true_labels[i]]
+    predicted_class = class_names[predictions[i]]
+    ax.set_title(f"{true_class} / {predicted_class}", fontsize=8, pad=3)
+
+fig.savefig(res_dir / "misclassified_adagrad.png", dpi=250)
+plt.close(fig)

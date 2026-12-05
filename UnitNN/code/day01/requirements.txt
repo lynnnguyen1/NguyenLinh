@@ -2,6 +2,7 @@ keras
 torch
 numpy
 matplotlib
+pillow
 
 # pip3 install etc... 
 
