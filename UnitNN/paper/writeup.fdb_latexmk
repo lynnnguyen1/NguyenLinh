@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796857591.15331 "/Users/l233n428/Desktop/classes/Fall_26/NguyenLinh/UnitNN/paper/writeup.tex" "writeup.pdf" "writeup" 1796857594.46526 0
+["pdflatex"] 1796857968.36301 "/Users/l233n428/Desktop/classes/Fall_26/NguyenLinh/UnitNN/paper/writeup.tex" "writeup.pdf" "writeup" 1796857971.74564 0
   "../results/NumericResults.tex" 1796857159.95873 3566 f6b7b2d5b7c48cd77405964de46efd70 ""
   "../results/day02_fungi/history2.png" 1796496846.04291 116683 00cb5107349c44f8bfd568386797b668 ""
   "../results/day02_fungi/history3.png" 1796496859.47712 115782 7a8b5394146453008ecd515f60ee9892 ""
@@ -11,7 +11,7 @@
   "../results/day03_fungi/gelu_ftrl_history.png" 1796497347.51925 105965 4e931c3517b67a28b1416fd91ec63a3c ""
   "../results/day03_fungi/misclassified_ftlr.png" 1796493818.85581 191671 608791cc59e15f3c8191329926c68638 ""
   "../results/day05_fungi/history.png" 1796857086.87282 113537 e9c9f50950b79ce005e5566330e7b44c ""
-  "/Users/l233n428/Desktop/classes/Fall_26/NguyenLinh/UnitNN/paper/writeup.tex" 1796857587.3594 11890 f32ee20f23326102fd1426989dd7fe08 ""
+  "/Users/l233n428/Desktop/classes/Fall_26/NguyenLinh/UnitNN/paper/writeup.tex" 1796857968.00776 11938 358273d9d4ea11cf0738d2d4a118eafe ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
@@ -177,9 +177,9 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1792696640 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1774209607 3636776 dc5fa9b6b1453b9d196cd42edf876004 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "writeup.aux" 1796857594.30072 6408 05151ba45711d99b4cee807734848225 "pdflatex"
-  "writeup.out" 1796857594.30511 249 e0c1fdacdd75559b3e6576931b2114dd "pdflatex"
-  "writeup.tex" 1796857587.3594 11890 f32ee20f23326102fd1426989dd7fe08 ""
+  "writeup.aux" 1796857971.60937 6408 05151ba45711d99b4cee807734848225 "pdflatex"
+  "writeup.out" 1796857971.61911 249 e0c1fdacdd75559b3e6576931b2114dd "pdflatex"
+  "writeup.tex" 1796857968.00776 11938 358273d9d4ea11cf0738d2d4a118eafe ""
   (generated)
   "writeup.aux"
   "writeup.log"
