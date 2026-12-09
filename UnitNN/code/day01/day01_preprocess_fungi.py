@@ -6,11 +6,14 @@ I read through each line to make sure I understand what it's doing
 
 Preprocess fungi images for the UnitNN models.
 Processed images are saved in a compressed npz file.
-Images are resized to 28x28 grayscale and rescaled to [0, 1].
-Their height and width dimensions are preserved, with a final grayscale channel
-dimension for Keras image layers.
+Images are resized to 32 x 32 RGB and rescaled to [0, 1].
+Their height, width, and three color channels are preserved for Keras image layers.
 
 Since day02 uses the same fungi dataset, preprocessing here avoids repeating the work.
+
+With 256 x 256 will crash this preprocessing script in my machine
+so I'll go with 32 x 32 - which can be used on VGG16 pretrained model for day 5
+
 '''
 
 import argparse
@@ -22,17 +25,17 @@ from PIL import Image, UnidentifiedImageError
 
 DEFAULT_DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "fungi"
 DEFAULT_OUTPUT = Path(__file__).resolve().parents[2] / "data" / "fungi_preprocessed.npz"
-IMAGE_SIZE = (28, 28)
-IMAGE_SHAPE = (*IMAGE_SIZE, 1)
+IMAGE_SIZE = (32, 32)
+IMAGE_SHAPE = (*IMAGE_SIZE, 3)
 SUPPORTED_EXTENSIONS = {".jpg", ".jpeg", ".png"}
 
 
 def image_to_array(path):
     try:
         with Image.open(path) as image:
-            image = image.convert("L").resize(
+            image = image.convert("RGB").resize(
                 IMAGE_SIZE, Image.Resampling.LANCZOS)
-            return np.asarray(image, dtype=np.float32)[..., np.newaxis] / 255.0
+            return np.asarray(image, dtype=np.float32) / 255.0
     except (OSError, UnidentifiedImageError) as error:
         raise RuntimeError(f"Could not read image: {path}") from error
 
@@ -133,45 +136,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-# output
-# Saved preprocessed data to data/fungi_preprocessed.npz
-# Classes: H1, H2, H3, H5, H6
-# Label mapping: 0=H1, 1=H2, 2=H3, 3=H5, 4=H6
-# Training samples: 7379; test samples: 1734
-# Image shape: (28, 28, 1)
-
-## to read in the preprocessed data, 
-# in each new day we have
-
-# with np.load(data_file) as data:
-#     x_train = data["x_train"]
-#     y_train = data["y_train"]
-#     x_test = data["x_test"]
-#     y_test = data["y_test"]
-#     class_names = data["class_names"].tolist()
-
-# print(f"Training images: {x_train.shape}")
-# print(f"Test images: {x_test.shape}")
-# print(f"Classes: {class_names}")
-# print(
-#     "Label mapping: "
-#     + ", ".join(f"{label}={name}" for label, name in enumerate(class_names))
-# )
-# print(f"Training labels: {np.unique(y_train)}")
-# print("Training predictor range:", x_train.min(), x_train.max())
-# print("Test predictor range:", x_test.min(), x_test.max())
-
-# if x_train.ndim != 4 or x_test.ndim != 4:
-#     raise ValueError("Expected images shaped (samples, height, width, channels).")
-# if x_train.shape[1:] != x_test.shape[1:]:
-#     raise ValueError("Training and test images must have matching image shapes.")
-# if len(class_names) < 2:
-#     raise ValueError("The fungi dataset must contain at least two classes.")
-# if not np.isin(y_train, np.arange(len(class_names))).all():
-#     raise ValueError("Training labels do not match the saved class names.")
-# if not np.isin(y_test, np.arange(len(class_names))).all():
-#     raise ValueError("Test labels do not match the saved class names.")
-
-
-

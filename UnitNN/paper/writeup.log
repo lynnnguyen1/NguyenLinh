@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  5 DEC 2026 00:55
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  9 DEC 2026 17:06
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -642,74 +642,79 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
 
 {/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
-<../results/day02_fungi/history2.png, id=38, 462.528pt x 346.896pt>
+<../results/day02_fungi/history2.png, id=34, 462.528pt x 346.896pt>
 File: ../results/day02_fungi/history2.png Graphic file (type png)
 <use ../results/day02_fungi/history2.png>
-Package pdftex.def Info: ../results/day02_fungi/history2.png  used on input line 140.
+Package pdftex.def Info: ../results/day02_fungi/history2.png  used on input line 142.
 (pdftex.def)             Requested size: 240.23016pt x 180.17522pt.
-<../results/day02_fungi/history3.png, id=40, 462.528pt x 346.896pt>
+<../results/day02_fungi/history3.png, id=36, 462.528pt x 346.896pt>
 File: ../results/day02_fungi/history3.png Graphic file (type png)
 <use ../results/day02_fungi/history3.png>
-Package pdftex.def Info: ../results/day02_fungi/history3.png  used on input line 143.
+Package pdftex.def Info: ../results/day02_fungi/history3.png  used on input line 145.
 (pdftex.def)             Requested size: 240.23016pt x 180.17522pt.
-<../results/day02_fungi/misclassified.png, id=41, 722.7pt x 408.18095pt>
+<../results/day02_fungi/misclassified.png, id=37, 722.7pt x 408.18095pt>
 File: ../results/day02_fungi/misclassified.png Graphic file (type png)
 <use ../results/day02_fungi/misclassified.png>
-Package pdftex.def Info: ../results/day02_fungi/misclassified.png  used on input line 156.
+Package pdftex.def Info: ../results/day02_fungi/misclassified.png  used on input line 153.
 (pdftex.def)             Requested size: 500.484pt x 282.67282pt.
- [2 <../results/day02_fungi/history2.png> <../results/day02_fungi/history3.png>]
-<../results/day03_fungi/cnn_baseline_history.png, id=54, 462.528pt x 346.896pt>
+ [2 <../results/day02_fungi/history2.png> <../results/day02_fungi/history3.png>] [3 <../results/day02_fungi/misclassified.png>]
+<../results/day03_fungi/cnn_baseline_history.png, id=59, 462.528pt x 346.896pt>
 File: ../results/day03_fungi/cnn_baseline_history.png Graphic file (type png)
 <use ../results/day03_fungi/cnn_baseline_history.png>
-Package pdftex.def Info: ../results/day03_fungi/cnn_baseline_history.png  used on input line 191.
+Package pdftex.def Info: ../results/day03_fungi/cnn_baseline_history.png  used on input line 189.
 (pdftex.def)             Requested size: 240.23016pt x 180.17522pt.
-<../results/day03_fungi/cnn_dropout_history.png, id=55, 462.528pt x 346.896pt>
+<../results/day03_fungi/cnn_dropout_history.png, id=60, 462.528pt x 346.896pt>
 File: ../results/day03_fungi/cnn_dropout_history.png Graphic file (type png)
 <use ../results/day03_fungi/cnn_dropout_history.png>
-Package pdftex.def Info: ../results/day03_fungi/cnn_dropout_history.png  used on input line 194.
+Package pdftex.def Info: ../results/day03_fungi/cnn_dropout_history.png  used on input line 192.
 (pdftex.def)             Requested size: 240.23016pt x 180.17522pt.
- [3 <../results/day02_fungi/misclassified.png>]
-<../results/day03_fungi/gelu_adagrad_history.png, id=66, 462.528pt x 346.896pt>
+<../results/day03_fungi/gelu_adagrad_history.png, id=61, 462.528pt x 346.896pt>
 File: ../results/day03_fungi/gelu_adagrad_history.png Graphic file (type png)
 <use ../results/day03_fungi/gelu_adagrad_history.png>
-Package pdftex.def Info: ../results/day03_fungi/gelu_adagrad_history.png  used on input line 234.
+Package pdftex.def Info: ../results/day03_fungi/gelu_adagrad_history.png  used on input line 229.
 (pdftex.def)             Requested size: 240.23016pt x 180.17522pt.
-<../results/day03_fungi/gelu_adadelta_history.png, id=67, 462.528pt x 346.896pt>
+<../results/day03_fungi/gelu_adadelta_history.png, id=62, 462.528pt x 346.896pt>
 File: ../results/day03_fungi/gelu_adadelta_history.png Graphic file (type png)
 <use ../results/day03_fungi/gelu_adadelta_history.png>
-Package pdftex.def Info: ../results/day03_fungi/gelu_adadelta_history.png  used on input line 237.
+Package pdftex.def Info: ../results/day03_fungi/gelu_adadelta_history.png  used on input line 232.
 (pdftex.def)             Requested size: 240.23016pt x 180.17522pt.
-<../results/day03_fungi/gelu_ftrl_history.png, id=68, 462.528pt x 346.896pt>
+<../results/day03_fungi/gelu_ftrl_history.png, id=63, 462.528pt x 346.896pt>
 File: ../results/day03_fungi/gelu_ftrl_history.png Graphic file (type png)
 <use ../results/day03_fungi/gelu_ftrl_history.png>
-Package pdftex.def Info: ../results/day03_fungi/gelu_ftrl_history.png  used on input line 240.
+Package pdftex.def Info: ../results/day03_fungi/gelu_ftrl_history.png  used on input line 235.
 (pdftex.def)             Requested size: 240.23016pt x 180.17522pt.
-<../results/day03_fungi/misclassified_adagrad.png, id=69, 722.7pt x 408.18095pt>
-File: ../results/day03_fungi/misclassified_adagrad.png Graphic file (type png)
-<use ../results/day03_fungi/misclassified_adagrad.png>
-Package pdftex.def Info: ../results/day03_fungi/misclassified_adagrad.png  used on input line 259.
+<../results/day03_fungi/misclassified_ftlr.png, id=65, 722.7pt x 408.18095pt>
+File: ../results/day03_fungi/misclassified_ftlr.png Graphic file (type png)
+<use ../results/day03_fungi/misclassified_ftlr.png>
+Package pdftex.def Info: ../results/day03_fungi/misclassified_ftlr.png  used on input line 246.
 (pdftex.def)             Requested size: 500.484pt x 282.67282pt.
- [4 <../results/day03_fungi/cnn_baseline_history.png> <../results/day03_fungi/cnn_dropout_history.png>] [5 <../results/day03_fungi/gelu_adagrad_history.png> <../results/day03_fungi/gelu_adadelta_history.png> <../results/day03_fungi/gelu_ftrl_history.png>] [6 <../results/day03_fungi/misclassified_adagrad.png>] (./writeup.aux)
+ [4 <../results/day03_fungi/cnn_baseline_history.png> <../results/day03_fungi/cnn_dropout_history.png>] [5 <../results/day03_fungi/gelu_adagrad_history.png> <../results/day03_fungi/gelu_adadelta_history.png> <../results/day03_fungi/gelu_ftrl_history.png>]
+<../results/day05_fungi/history.png, id=90, 462.528pt x 346.896pt>
+File: ../results/day05_fungi/history.png Graphic file (type png)
+<use ../results/day05_fungi/history.png>
+Package pdftex.def Info: ../results/day05_fungi/history.png  used on input line 277.
+(pdftex.def)             Requested size: 240.23016pt x 180.17522pt.
+ [6 <../results/day03_fungi/misclassified_ftlr.png>] [7 <../results/day05_fungi/history.png>] (./writeup.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `writeup.out' has not changed.
-(rerunfilecheck)             Checksum: 85B7A08761B57A526D6013CABB45415E;352.
+(rerunfilecheck)             Checksum: E0C1FDACDD75559B3E6576931B2114DD;249.
  ) 
 Here is how much of TeX's memory you used:
- 22976 strings out of 467525
- 426559 string characters out of 5418982
- 832249 words of memory out of 5000000
- 51486 multiletter control sequences out of 15000+600000
+ 23000 strings out of 467525
+ 427195 string characters out of 5418982
+ 832597 words of memory out of 5000000
+ 51506 multiletter control sequences out of 15000+600000
  636379 words of font info for 72 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,11n,104p,473b,472s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb>
-Output written on writeup.pdf (6 pages, 1206381 bytes).
+Output written on writeup.pdf (7 pages, 1320373 bytes).
 PDF statistics:
- 151 PDF objects out of 1000 (max. 8388607)
- 101 compressed objects within 2 object streams
- 28 named destinations out of 1000 (max. 500000)
- 90 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 163 PDF objects out of 1000 (max. 8388607)
+ 110 compressed objects within 2 object streams
+ 32 named destinations out of 1000 (max. 500000)
+ 87 words of extra memory for PDF output out of 10000 (max. 10000000)
 

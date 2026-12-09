@@ -1,10 +1,10 @@
 '''
 Make a new script to visualize cases of mismatches in day 3 of gleu cnn  
 also check the misclassified cases
-GELU CNN trained with Adagrad has the highest accuracy with validation, but not 100%
+GELU CNN trained with Ftrl has the highest accuracy with test set, but not 100%
 so let us check where it did not perform well
 
-(also debating if we should have FTRL, which has highest accuracy in test set (but not validation) or this adagrad)
+(also debating if we should have Adadelta, which has highest accuracy in test set (but not validation) or this ftrl)
 
 '''
 import os
@@ -44,10 +44,12 @@ print("Label mapping: "
 )
 
 ## load in the trained model 
-model_adagrad = keras.models.load_model(res_dir/"gelu_adagrad.keras")
-model_adagrad.summary()
+model_ftrl = keras.models.load_model(res_dir/"gelu_ftrl.keras")
+if model_ftrl.input_shape[1:] != image_shape:
+    raise ValueError("Run day03_fungi.py to train a model for the current image shape.")
+model_ftrl.summary()
 
-predictions = model_adagrad.predict(x_test, verbose=0).argmax(axis=1)
+predictions = model_ftrl.predict(x_test, verbose=0).argmax(axis=1)
 true_labels = y_test.ravel()
 errors = np.flatnonzero(predictions != true_labels)
 sample = np.random.default_rng(42).choice(
@@ -59,7 +61,7 @@ for ax in axes.flat:
     ax.set_axis_off()
 for ax, i in zip(axes.flat, sample):
     ax.imshow(
-        x_test[i, :, :, 0],
+        x_test[i],
         cmap="gray",
         vmin=0,
         vmax=1,
@@ -68,5 +70,5 @@ for ax, i in zip(axes.flat, sample):
     predicted_class = class_names[predictions[i]]
     ax.set_title(f"{true_class} / {predicted_class}", fontsize=8, pad=3)
 
-fig.savefig(res_dir / "misclassified_adagrad.png", dpi=250)
+fig.savefig(res_dir / "misclassified_ftlr.png", dpi=250)
 plt.close(fig)

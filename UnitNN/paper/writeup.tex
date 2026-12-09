@@ -69,8 +69,6 @@ mycological laboratory in Colombia, and deposited the cropped version on UCI Mac
 
 \end{abstract}
 
-\section{Introduction}\label{section:introduction}
-(put this together later......)
 
 \section{Methods}\label{section:methods}
 
@@ -79,42 +77,46 @@ Data is from \href{https://archive.ics.uci.edu/dataset/773/defungi}{DeFungi micr
 dataset from the UCI Machine Learning Repository}. Data was donated form 
 mycological laboratory in Colombia, and deposited the cropped version on UCI Machine learning repo. 
 
-Preprocessing step was conducted with the help of copilot. 
-There are five class labels: H1, H2, H3, H5, and H6 (based on the specimen's file name). Preprocess includes resizing images, converting to grayscale
-and scaling. Those processed ones were not flattened though, since CNN would take 2D - this also means that
-day 2 with fully network needs such step before training and testing.
-More detailed, each image resized to $28 \times 28$ pixels, converted to
-grayscale, and scaled to $[0,1]$. The data contained \FungiTrainCount{}
-images in the training pool and \FungiTestCount{} in the test set. I make sure that training
-and test set will include all class, but the imbalance of data across different
-classes were also observed.
+I used copilot and codex to help with preprocessing. The dataset contains five classes
+(H1, H2, H3, H5, and H6). Day 1 preprocessing resized each image to
+$32 \times 32$ pixels, scaled pixel values to $[0,1]$, and saved all three
+RGB channels. I split the data by specimen within each class using a random
+seed of 42. Also preprocessed was RGB because CNN and transfer learning can 
+take in those RGB, whereas relu can not - so relu will need one more process step. 
+Both the training pool (\FungiTrainCount{} images) and the test set (\FungiTestCount{} images)
+contained all five classes, but the class sizes are imbalance though.
 
 I compared two Day 2 variations fully connected network (one did not have dropout layers at all (Model 2) versus
 one with full dropouts and one more layer (model 3)) and five Day 3 convolutional networks. 
-Random seeds were set at 42 as well, and accuracy were recorded to compare performances.
+Accuracy was the metrics to compare models.
 
-For day 2, all three fully connected models flattened the images and used
-ReLU in the hidden layers and a five-unit softmax before getting the output. 
+For Day 2, I converted the RGB images to single-channel grayscale after
+loading them. Both fully connected models flattened each image into a vector
+of 1,024 pixel values and used ReLU in the hidden layers and a five-unit softmax
+output.
 Model 2 kept the two hidden layers and removed both dropout layers.
 Model 3 added a third hidden layer with 128 units and used dropout rates
-of 0.4, 0.3, and 0.2 after the three hidden layers, respectively. RMSprop and sparse categorical 
-cross-entropy for \FungiDenseEpochs{} epochs, with batches of 128 images. All fungi models
-used the same 20\% validation split. Since for day 2, Model 2 has slightly higher test
-accuracy than Model 3, I used Model 2 to get the visualization of where it went wrong as well (example of misclassified ones).
+of 0.4, 0.3, and 0.2 after the three hidden layers, respectively. I trained
+both models with RMSprop and sparse categorical cross-entropy for
+\FungiDenseEpochs{} epochs, with batches of 128 images. Day 2 and Day 3
+used 20\% of the training pool for validation.
 
-The Day 3 CNNs processed images with ReLU convolution models and max-pooling
-blocks followed by a fully connected classifier. The two ReLU CNNs (with and without dropout layers) used
-RMSprop and check on accuracy, as in day 2 but now we are examining conv2D. The three non-ReLU models 
-used GELU as the activation, and those CNNs have same architecture with batch normalization along with dropout,
-but they have different optimizers - Adagrad, Adadelta, or FTRL. All five CNNs were trained for
-\FungiCNNEpochs{} epochs for training, with batches of 32 images and sparse categorical
+The Day 3 CNNs used the saved $32 \times 32 \times 3$ RGB images directly.
+Each CNN used convolution and max-pooling layers followed by a fully
+connected classifier. The two ReLU CNNs (with and without dropout) used
+RMSprop. The three GELU CNNs shared an architecture with batch normalization (gelu)
+and dropout and used Adagrad, Adadelta, or FTRL optimizers. I trained all five CNNs for
+\FungiCNNEpochs{} epochs with batches of 32 images and sparse categorical
 cross-entropy.
 
 \section{Results}\label{section:results}
 
-\paragraph{Day 2 - Overfitting was marginally better than training one more layer.}
-Model 2 had the highest validation accuracy among the fully connected
-models (accuracy on train = \FungiTwoTrainAccuracy{}, and on test set = \FungiTwoTestAccuracy{}) 
+\paragraph{Day 1: Preprocessed images}
+- Preprocessed images to RGB scale
+
+\paragraph{Day 2: Model 3 had higher test accuracy}
+Model 3 reached \FungiThreeTestAccuracy{} test accuracy, compared with
+\FungiTwoTestAccuracy{} for Model 2.
 
 \begin{table}[H]
   \centering
@@ -145,28 +147,24 @@ Also the history of fitting and optimizing:
   \label{fig:fungi-model-curves}
 \end{figure}
 
-
-\noindent As model 2 has higher accuracy than model 3 marginally, but accuracy was closed to 0.5 (random guess),
-so I suspect that there was some inflation / slight random guess in misclassified ones. 
-Below is cases that model 2 misclassified:
-
 % \newpage
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{day02_fungi/misclassified.png}
-  \caption{Model 2 mistmatched. Each panel shows the network input and is labeled
+  \caption{Examples of Model 2 errors. Each panel shows the grayscale
+  network input and is labeled
   \emph{true class / predicted class}. Images adapted from DeFungi
   (CC BY 4.0).}
   \label{fig:errors}
 \end{figure}
 
-It looks like model 2 tends to predict figures as H1, as all misclassified ones were
-given H1 tag. 
+In the sample of Model 2 errors (Figure~\ref{fig:errors}), most images were
+predicted as H6, which is completely overfitting. 
 
+\newpage
+\paragraph{Day 3: GELU with Adagrad had the highest test accuracy}
 
-\paragraph{Day 3 - GELU with Adagrad outperformed other optimizers.}
-Model 2 had the highest validation accuracy among the fully connected
-models (accuracy on train = \FungiTwoTrainAccuracy{}, and on test set = \FungiTwoTestAccuracy{}) 
+- We have 2 models of ReLU (baseline and dropout), and 3 models of GELU with different optmizers
 
 \begin{table}[H]
   \centering
@@ -196,15 +194,10 @@ Also the history of fitting and optimizing:
   \label{fig:relu_history}
 \end{figure}
 
-However, the history of training shows huge differences in fit and optimization stability.
-The ReLU baseline reached \CNNBaselineTrainAccuracy{} training accuracy, but validation
-accuracy fell to \CNNBaselineValidationAccuracy{} at epoch \FungiCNNEpochs and test accuracy was only
-\CNNBaselineTestAccuracy{}; its large loss values (\CNNBaselineValidationLoss{} validation
-and \CNNBaselineTestLoss{} test) indicate poor generalization rather than a good fit.
-Adding dropout improved the fit considerably: its validation accuracy was
-\CNNDropoutValidationAccuracy{} and test accuracy was \CNNDropoutTestAccuracy{}, with
-test loss \CNNDropoutTestLoss{}. However, validation accuracy was unstable across epochs,
-including a sharp drop around epoch 6--7 before recovering.
+The ReLU CNN with dropout had higher final validation accuracy
+(\CNNDropoutValidationAccuracy{} versus \CNNBaselineValidationAccuracy{}),
+higher test accuracy (\CNNDropoutTestAccuracy{} versus \CNNBaselineTestAccuracy{}),
+and lower test loss (\CNNDropoutTestLoss{} vs \CNNBaselineTestLoss{}) than the ReLU baseline.
 
 
 
@@ -219,13 +212,15 @@ including a sharp drop around epoch 6--7 before recovering.
     \midrule
     GELU (Adagrad) & \CNNAdagradTrainAccuracy & \CNNAdagradValidationAccuracy & \CNNAdagradTestAccuracy & \CNNAdagradTestLoss \\
     GELU (Adadelta) & \CNNAdadeltaTrainAccuracy & \CNNAdadeltaValidationAccuracy & \CNNAdadeltaTestAccuracy & \CNNAdadeltaTestLoss \\
-    GELU (ftrl) & \CNNFtrlTrainAccuracy & \CNNFtrlValidationAccuracy & \CNNFtrlTestAccuracy & \CNNFtrlTestLoss \\
+    GELU (FTRL) & \CNNFtrlTrainAccuracy & \CNNFtrlValidationAccuracy & \CNNFtrlTestAccuracy & \CNNFtrlTestLoss \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-The GELU CNN trained with Adagrad had the highest validation accuracy among the CNNs (\CNNAdagradValidationAccuracy{}) and reached
-\CNNAdagradTestAccuracy{} on the test set.
+The GELU CNN trained with Adagrad had the highest final validation accuracy
+(\CNNAdagradValidationAccuracy{}), the highest test accuracy
+(\CNNAdagradTestAccuracy{}), and the lowest test loss
+(\CNNAdagradTestLoss{}) of all five CNNs.
 
 \begin{figure}[htbp]
   \centering
@@ -238,51 +233,60 @@ The GELU CNN trained with Adagrad had the highest validation accuracy among the 
   \subfloat[ftrl\label{fig:ftrl}]{%
     \includegraphics[width=0.48\textwidth]{day03_fungi/gelu_ftrl_history.png}%
   }
-  \caption{Training and validation curves for GELU CNN models, with baseline and dropout.}
+  \caption{Training and validation curves for the three GELU CNN optimizers.}
   \label{fig:gelu_history}
 \end{figure}
 
-Among the GELU models, Adagrad produced the smoothest consistent improvement! We have validation
-accuracy rose from 47.63\% in epoch 1 to \CNNAdagradValidationAccuracy{} in epoch 10,
-and validation loss decreased overall to \CNNAdagradValidationLoss{}. Adadelta ended at
-\CNNAdadeltaValidationAccuracy{} validation accuracy and \CNNAdadeltaValidationLoss{} validation
-loss, but validation accuracy and loss fluctuated strongly during training. FTRL had a generally
-rising training accuracy, although validation accuracy was unstable (it reached 53.93\% in
-epoch 9 before ending at \CNNFtrlValidationAccuracy{}); it nevertheless ended with the lowest
-GELU validation loss (\CNNFtrlValidationLoss{}) and the lowest test loss
-(\CNNFtrlTestLoss{}). Hence, we'll check mismatches on Adagrad to see where went wrong, as in below.
-
-Examples of mismatched ones of Adagrad optimization:
+Validation accuracy fluctuated across epochs for all three GELU optimizers
+(Figure~\ref{fig:gelu_history}). Adagrad had the lowest final validation loss
+among the GELU models (\CNNAdagradValidationLoss{}).
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{day03_fungi/misclassified_adagrad.png}
-  \caption{GELU Adagrad CNN - examples of mistmatched. Each panel shows the network input and is labeled
+  \includegraphics[width=\linewidth]{day03_fungi/misclassified_ftlr.png}
+  \caption{Examples of errors from the GELU CNN trained with FTRL.
+  Each panel shows the RGB network input and is labeled
   \emph{true class / predicted class}. Images adapted from DeFungi
   (CC BY 4.0).}
-  %\label{fig:errors}
+  \label{fig:ftrl-errors}
 \end{figure}
 
-For GELU Adagrad CNN, we do not see the strong bias towards H1 class - which is a good thing! 
-Also, some misclassified images were light/ blurry and/or point at the empty space, which might explain its 
-performance. 
+In the FTRL error sample (Figure~\ref{fig:ftrl-errors}), H1 was a common
+prediction, particularly for H2 images. Some of the misclassified images
+appeared blurry or showed mostly background.
 
-Overall, CNN models work better than ReLU ones. 
-On the test set, the best one is FTRl, at \CNNFtrlTestAccuracy{}, then Adagrad
-(\CNNAdagradTestAccuracy{}), Adadelta (\CNNAdadeltaTestAccuracy{}), 
-followed by dropout ReLU (\CNNDropoutTestAccuracy{}), and the ReLU baseline 
-(\CNNBaselineTestAccuracy{}).FTRL also improved test accuracy over the best earlier 
-fully connected model, Model 2 (\FungiTwoTestAccuracy{}).
+\paragraph{Day 5: Transfer learning with VGG19}
 
-One more thing, different optimizer leads us to different accuracy values, even though not too different. 
-Adagrad had the highest final validation accuracy (\CNNAdagradValidationAccuracy{}) and a somewhat
-stable history. With FTRL, we have the highest test accuracy (\CNNFtrlTestAccuracy{}) and lowest test
-loss (\CNNFtrlTestLoss{}), but its validation trajectory was irregular somehow. 
-Adadelta obtained \CNNAdadeltaTestAccuracy{} test accuracy and \CNNAdadeltaTestLoss{}.
-Different optimizers influences models' performance signficantly, especially in this task.
+I restored the $32 \times 32$ RGB images to $[0,255]$ and applied the keras VGG19 preprocessing function. I used VGG19 with frozen ImageNet weights and
+replaced its original classifier with global average pooling, 0.2 dropout,
+and a five-class softmax layer. I trained the new classifier for six epochs
+using Adam optimizer, sparse categorical cross-entropy, and batches of 32 images, with
+0.2 of the training pool reserved for validation. 
+
+At the final epoch, training accuracy was \VGGNineteenTrainAccuracy{} with a
+loss of \VGGNineteenTrainLoss{}, and validation accuracy was
+\VGGNineteenValidationAccuracy{}. Validation accuracy peaked at
+\VGGNineteenPeakValidationAccuracy{} in epochs 5 and 6. Also, on test 
+set, this transfer learning model reached the accuracy of \VGGNineteenTestAccuracy{} 
+and loss of \VGGNineteenTestLoss{}.
+
+\begin{figure}[htbp]
+  \centering
+  \subfloat[Model VGG19\label{fig:vgg-nineteen}]{%
+    \includegraphics[width=0.48\textwidth]{day05_fungi/history.png}%
+  }
+  \caption{Training and validation curves for VGG19 transfer learning}
+  \label{fig:fungi-vgg19}
+\end{figure}
+
 
 \section{Conclusion}\label{section:conclusion}
 
-(will be updated soon)
+CNNs tended to perform better than the grayscale fully connected models
+on test accuracy. The highest test accuracy was \CNNAdagradTestAccuracy{} for
+the GELU CNN trained with Adagrad, compared with \FungiThreeTestAccuracy{} for
+the best fully connected model. Other GELU models with different optimizers, 
+surprisingly to me, that did not really do better than relu models. However, VGG16
+
 
 \end{document}

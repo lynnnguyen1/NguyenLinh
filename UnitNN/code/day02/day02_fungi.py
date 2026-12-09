@@ -28,6 +28,13 @@ with np.load(data_file) as data:
     y_test = data["y_test"]
     class_names = data["class_names"].tolist()
 
+# Convert RGB to grayscale since pre processed didnt get grayscale
+# this part was written by codex
+if x_train.shape[-1] == 3:
+    rgb_weights = np.array([[0.299], [0.587], [0.114]], dtype=np.float32)
+    x_train = x_train @ rgb_weights
+    x_test = x_test @ rgb_weights
+
 print(f"Training images: {x_train.shape}")
 print(f"Test images: {x_test.shape}")
 print(f"Classes: {class_names}")

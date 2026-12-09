@@ -1,4 +1,4 @@
-% Results from the Day 1, Day 2, and Day 3 training scripts.
+% Results from the Day 1, Day 2, Day 3, and Day 5 training scripts.
 % Accuracies are percentages. Losses are sparse categorical cross-entropy.
 
 % Day 1: MNIST and the fully connected fungi baseline
@@ -23,54 +23,69 @@
 \newcommand{\FungiDenseValidationLoss}{1.3416}
 \newcommand{\FungiDenseTestLoss}{1.3213}
 
+
 % day 2 from here
-\newcommand{\FungiTwoTrainAccuracy}{48.96\%}
-\newcommand{\FungiTwoValidationAccuracy}{47.83\%}
-\newcommand{\FungiTwoTestAccuracy}{48.39\%}
-\newcommand{\FungiTwoTrainLoss}{1.3361}
-\newcommand{\FungiTwoValidationLoss}{1.3320}
-\newcommand{\FungiTwoTestLoss}{1.3219}
+\newcommand{\FungiTwoTrainAccuracy}{49.01\%}
+\newcommand{\FungiTwoValidationAccuracy}{11.38\%}
+\newcommand{\FungiTwoTestAccuracy}{9.05\%}
+\newcommand{\FungiTwoTrainLoss}{1.3342}
+\newcommand{\FungiTwoValidationLoss}{1.6950}
+\newcommand{\FungiTwoTestLoss}{1.6982}
 
 \newcommand{\FungiThreeTrainAccuracy}{48.50\%}
 \newcommand{\FungiThreeValidationAccuracy}{47.63\%}
 \newcommand{\FungiThreeTestAccuracy}{48.33\%}
-\newcommand{\FungiThreeTrainLoss}{1.3440}
-\newcommand{\FungiThreeValidationLoss}{1.3403}
-\newcommand{\FungiThreeTestLoss}{1.3230}
+\newcommand{\FungiThreeTrainLoss}{1.3432}
+\newcommand{\FungiThreeValidationLoss}{1.3402}
+\newcommand{\FungiThreeTestLoss}{1.3227}
 
 %Day 3: Fungi CNNs
 \newcommand{\FungiCNNEpochs}{10}
-\newcommand{\CNNBaselineTrainAccuracy}{53.18\%}
-\newcommand{\CNNBaselineValidationAccuracy}{37.2\%}
-\newcommand{\CNNBaselineTestAccuracy}{30.74\%}
-\newcommand{\CNNBaselineTrainLoss}{1.1765}
-\newcommand{\CNNBaselineValidationLoss}{1.5095}
-\newcommand{\CNNBaselineTestLoss}{1.6}
+\newcommand{\CNNBaselineTrainAccuracy}{60.61\%}
+\newcommand{\CNNBaselineValidationAccuracy}{55.96\%}
+\newcommand{\CNNBaselineTestAccuracy}{50.58\%}
+\newcommand{\CNNBaselineTrainLoss}{0.9691}
+\newcommand{\CNNBaselineValidationLoss}{1.0742}
+\newcommand{\CNNBaselineTestLoss}{1.1673}
 
-\newcommand{\CNNDropoutTrainAccuracy}{50.21\%}
-\newcommand{\CNNDropoutValidationAccuracy}{49.59\%}
-\newcommand{\CNNDropoutTestAccuracy}{48.62\%}
-\newcommand{\CNNDropoutTrainLoss}{1.2368}
-\newcommand{\CNNDropoutValidationLoss}{1.2740}
-\newcommand{\CNNDropoutTestLoss}{1.3183}
+\newcommand{\CNNDropoutTrainAccuracy}{59.94\%}
+\newcommand{\CNNDropoutValidationAccuracy}{56.44\%}
+\newcommand{\CNNDropoutTestAccuracy}{54.33\%}
+\newcommand{\CNNDropoutTrainLoss}{1.0145}
+\newcommand{\CNNDropoutValidationLoss}{1.1094}
+\newcommand{\CNNDropoutTestLoss}{1.1394}
 
-\newcommand{\CNNAdagradTrainAccuracy}{53.94\%}
-\newcommand{\CNNAdagradValidationAccuracy}{52.91\%}
-\newcommand{\CNNAdagradTestAccuracy}{51.21\%}
-\newcommand{\CNNAdagradTrainLoss}{1.1310}
-\newcommand{\CNNAdagradValidationLoss}{1.1406}
-\newcommand{\CNNAdagradTestLoss}{1.2006}
+\newcommand{\CNNAdagradTrainAccuracy}{68.85\%}
+\newcommand{\CNNAdagradValidationAccuracy}{65.65\%}
+\newcommand{\CNNAdagradTestAccuracy}{63.84\%}
+\newcommand{\CNNAdagradTrainLoss}{0.7839}
+\newcommand{\CNNAdagradValidationLoss}{0.8694}
+\newcommand{\CNNAdagradTestLoss}{0.9049}
 
-\newcommand{\CNNAdadeltaTrainAccuracy}{53.21\%}
-\newcommand{\CNNAdadeltaValidationAccuracy}{49.25\%}
-\newcommand{\CNNAdadeltaTestAccuracy}{50.17\%}
-\newcommand{\CNNAdadeltaTrainLoss}{1.1464}
-\newcommand{\CNNAdadeltaValidationLoss}{1.4329}
-\newcommand{\CNNAdadeltaTestLoss}{1.4319}
+\newcommand{\CNNAdadeltaTrainAccuracy}{65.70\%}
+\newcommand{\CNNAdadeltaValidationAccuracy}{23.78\%}
+\newcommand{\CNNAdadeltaTestAccuracy}{18.80\%}
+\newcommand{\CNNAdadeltaTrainLoss}{0.8587}
+\newcommand{\CNNAdadeltaValidationLoss}{2.3266}
+\newcommand{\CNNAdadeltaTestLoss}{2.6608}
 
-\newcommand{\CNNFtrlTrainAccuracy}{56.01\%}
-\newcommand{\CNNFtrlValidationAccuracy}{51.15\%}
-\newcommand{\CNNFtrlTestAccuracy}{52.65\%}
-\newcommand{\CNNFtrlTrainLoss}{1.0695}
-\newcommand{\CNNFtrlValidationLoss}{1.1141}
-\newcommand{\CNNFtrlTestLoss}{1.1733}
+\newcommand{\CNNFtrlTrainAccuracy}{67.54\%}
+\newcommand{\CNNFtrlValidationAccuracy}{15.85\%}
+\newcommand{\CNNFtrlTestAccuracy}{12.51\%}
+\newcommand{\CNNFtrlTrainLoss}{0.8089}
+\newcommand{\CNNFtrlValidationLoss}{4.7625}
+\newcommand{\CNNFtrlTestLoss}{5.2977}
+
+% Day 5: VGG19 transfer learning (code/day05/output.txt)
+% Training and validation metrics are from the final epoch unless noted.
+\newcommand{\VGGNineteenEpochs}{6}
+\newcommand{\VGGNineteenTrainAccuracy}{68.25\%}
+\newcommand{\VGGNineteenValidationAccuracy}{67.41\%}
+\newcommand{\VGGNineteenTrainLoss}{0.8695}
+\newcommand{\VGGNineteenValidationLoss}{0.8397}
+\newcommand{\VGGNineteenFirstValidationLoss}{1.6762}
+\newcommand{\VGGNineteenPeakValidationAccuracy}{62.74\%}
+\newcommand{\VGGNineteenPeakValidationEpochs}{4 and 5}
+\newcommand{\VGGNineteenTestLoss}{1.3992}
+\newcommand{\VGGNineteenTestAccuracy}{48.33\%}
+
