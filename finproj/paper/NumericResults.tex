@@ -1,0 +1,93 @@
+% Numeric results from the final project.
+% Counts are patients unless specified otherwise. Accuracies, sensitivities,
+% and specificities are percentages. Losses are sparse categorical cross-entropy.
+
+% Dataset: appendicitis_all.csv and clean_appendicitics.csv
+\newcommand{\OriginalPatients}{780}
+\newcommand{\OriginalColumns}{57}
+\newcommand{\numberpatients}{660}
+\newcommand{\CleanColumns}{29}
+\newcommand{\TabularPredictors}{24}
+\newcommand{\PositivePatients}{363}
+\newcommand{\NegativePatients}{297}
+\newcommand{\FemalePatients}{321}
+\newcommand{\MalePatients}{339}
+
+% Tabular classification: results/outputlog/output_CART.txt
+\newcommand{\TabularTrainCount}{495}
+\newcommand{\TabularTestCount}{165}
+\newcommand{\CARTCVAccuracy}{78.79\%}
+\newcommand{\RFCVAccuracy}{82.02\%}
+\newcommand{\AdaBoostCVAccuracy}{82.42\%}
+
+% Pooled cross-validation confusion matrices (actual rows, predicted columns).
+\newcommand{\CARTCVTN}{165}
+\newcommand{\CARTCVFP}{58}
+\newcommand{\CARTCVFN}{47}
+\newcommand{\CARTCVTP}{225}
+\newcommand{\RFCVTN}{173}
+\newcommand{\RFCVFP}{50}
+\newcommand{\RFCVFN}{39}
+\newcommand{\RFCVTP}{233}
+\newcommand{\AdaBoostCVTN}{176}
+\newcommand{\AdaBoostCVFP}{47}
+\newcommand{\AdaBoostCVFN}{40}
+\newcommand{\AdaBoostCVTP}{232}
+
+% Held-out test results for the selected model, AdaBoost.
+\newcommand{\AdaBoostTestAccuracy}{80.0\%}
+\newcommand{\AdaBoostTestSensitivity}{82.4\%}
+\newcommand{\AdaBoostTestSpecificity}{77.0\%}
+\newcommand{\AdaBoostTestTN}{57}
+\newcommand{\AdaBoostTestFP}{17}
+\newcommand{\AdaBoostTestFN}{16}
+\newcommand{\AdaBoostTestTP}{75}
+
+% Image-matched cohort: results/outputlog/output_imageDL.txt
+\newcommand{\UltrasoundImageCount}{1,438}
+\newcommand{\ImagePatientCount}{494}
+\newcommand{\ImagePredictors}{2,048}
+\newcommand{\ImageTrainCount}{370}
+\newcommand{\ImageTestCount}{124}
+
+% Random forests on the same image-matched test set.
+% Metrics also appear in results/appendicitis_image_metrics.csv.
+\newcommand{\TabularRFTestAccuracy}{78.23\%}
+\newcommand{\TabularRFTestSensitivity}{85.90\%}
+\newcommand{\TabularRFTestSpecificity}{65.22\%}
+\newcommand{\TabularRFTestTN}{30}
+\newcommand{\TabularRFTestFP}{16}
+\newcommand{\TabularRFTestFN}{11}
+\newcommand{\TabularRFTestTP}{67}
+
+\newcommand{\ImageRFTestAccuracy}{70.97\%}
+\newcommand{\ImageRFTestSensitivity}{84.62\%}
+\newcommand{\ImageRFTestSpecificity}{47.83\%}
+\newcommand{\ImageRFTestTN}{22}
+\newcommand{\ImageRFTestFP}{24}
+\newcommand{\ImageRFTestFN}{12}
+\newcommand{\ImageRFTestTP}{66}
+
+\newcommand{\CombinedRFTestAccuracy}{72.58\%}
+\newcommand{\CombinedRFTestSensitivity}{87.18\%}
+\newcommand{\CombinedRFTestSpecificity}{47.83\%}
+\newcommand{\CombinedRFTestTN}{22}
+\newcommand{\CombinedRFTestFP}{24}
+\newcommand{\CombinedRFTestFN}{10}
+\newcommand{\CombinedRFTestTP}{68}
+
+% Frozen Xception with a trained classification head.
+\newcommand{\XceptionEpochs}{6}
+\newcommand{\XceptionTotalParameters}{20,865,578}
+\newcommand{\XceptionTrainableParameters}{4,098}
+\newcommand{\XceptionFrozenParameters}{20,861,480}
+\newcommand{\XceptionTrainAccuracy}{80.37\%}
+\newcommand{\XceptionValidationAccuracy}{70.48\%}
+\newcommand{\XceptionTrainLoss}{0.4580}
+\newcommand{\XceptionValidationLoss}{0.5637}
+\newcommand{\XceptionFirstValidationLoss}{0.5922}
+\newcommand{\XceptionPeakValidationAccuracy}{75.77\%}
+\newcommand{\XceptionPeakValidationEpoch}{2}
+\newcommand{\XceptionMinimumValidationLoss}{0.5484}
+\newcommand{\XceptionMinimumValidationLossEpoch}{4}
+\newcommand{\XceptionTestAccuracy}{63.71\%}

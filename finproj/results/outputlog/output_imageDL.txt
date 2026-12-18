@@ -1,0 +1,144 @@
+Found 1438 images from 494 patients
+Extracted 16/1438 images
+Extracted 32/1438 images
+Extracted 48/1438 images
+Extracted 64/1438 images
+Extracted 80/1438 images
+Extracted 96/1438 images
+Extracted 112/1438 images
+Extracted 128/1438 images
+Extracted 144/1438 images
+Extracted 160/1438 images
+Extracted 176/1438 images
+Extracted 192/1438 images
+Extracted 208/1438 images
+Extracted 224/1438 images
+Extracted 240/1438 images
+Extracted 256/1438 images
+Extracted 272/1438 images
+Extracted 288/1438 images
+Extracted 304/1438 images
+Extracted 320/1438 images
+Extracted 336/1438 images
+Extracted 352/1438 images
+Extracted 368/1438 images
+Extracted 384/1438 images
+Extracted 400/1438 images
+Extracted 416/1438 images
+Extracted 432/1438 images
+Extracted 448/1438 images
+Extracted 464/1438 images
+Extracted 480/1438 images
+Extracted 496/1438 images
+Extracted 512/1438 images
+Extracted 528/1438 images
+Extracted 544/1438 images
+Extracted 560/1438 images
+Extracted 576/1438 images
+Extracted 592/1438 images
+Extracted 608/1438 images
+Extracted 624/1438 images
+Extracted 640/1438 images
+Extracted 656/1438 images
+Extracted 672/1438 images
+Extracted 688/1438 images
+Extracted 704/1438 images
+Extracted 720/1438 images
+Extracted 736/1438 images
+Extracted 752/1438 images
+Extracted 768/1438 images
+Extracted 784/1438 images
+Extracted 800/1438 images
+Extracted 816/1438 images
+Extracted 832/1438 images
+Extracted 848/1438 images
+Extracted 864/1438 images
+Extracted 880/1438 images
+Extracted 896/1438 images
+Extracted 912/1438 images
+Extracted 928/1438 images
+Extracted 944/1438 images
+Extracted 960/1438 images
+Extracted 976/1438 images
+Extracted 992/1438 images
+Extracted 1008/1438 images
+Extracted 1024/1438 images
+Extracted 1040/1438 images
+Extracted 1056/1438 images
+Extracted 1072/1438 images
+Extracted 1088/1438 images
+Extracted 1104/1438 images
+Extracted 1120/1438 images
+Extracted 1136/1438 images
+Extracted 1152/1438 images
+Extracted 1168/1438 images
+Extracted 1184/1438 images
+Extracted 1200/1438 images
+Extracted 1216/1438 images
+Extracted 1232/1438 images
+Extracted 1248/1438 images
+Extracted 1264/1438 images
+Extracted 1280/1438 images
+Extracted 1296/1438 images
+Extracted 1312/1438 images
+Extracted 1328/1438 images
+Extracted 1344/1438 images
+Extracted 1360/1438 images
+Extracted 1376/1438 images
+Extracted 1392/1438 images
+Extracted 1408/1438 images
+Extracted 1424/1438 images
+Extracted 1438/1438 images
+Matched patients: 494
+Tabular predictors: 24 | Image predictors: 2048
+Training patients: 370 | Test patients: 124
+
+Tabular only - test confusion matrix
+                 no appendicitis  appendicitis
+no appendicitis               30            16
+appendicitis                  11            67
+
+Image only - test confusion matrix
+                 no appendicitis  appendicitis
+no appendicitis               22            24
+appendicitis                  12            66
+
+Combined - test confusion matrix
+                 no appendicitis  appendicitis
+no appendicitis               22            24
+appendicitis                  10            68
+
+Test-set metrics (proportions)
+       Model  Accuracy  Sensitivity  Specificity
+Tabular only  0.782258     0.858974     0.652174
+  Image only  0.709677     0.846154     0.478261
+    Combined  0.725806     0.871795     0.478261
+Model: "sequential_1"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃ Layer (type)                         ┃ Output Shape                ┃         Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ xception (Functional)                │ (None, 10, 10, 2048)        │      20,861,480 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ global_average_pooling2d_1           │ (None, 2048)                │               0 │
+│ (GlobalAveragePooling2D)             │                             │                 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dropout (Dropout)                    │ (None, 2048)                │               0 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dense (Dense)                        │ (None, 2)                   │           4,098 │
+└──────────────────────────────────────┴─────────────────────────────┴─────────────────┘
+ Total params: 20,865,578 (79.60 MB)
+ Trainable params: 4,098 (16.01 KB)
+ Non-trainable params: 20,861,480 (79.58 MB)
+Epoch 1/6
+54/54 ━━━━━━━━━━━━━━━━━━━━ 123s 2s/step - accuracy: 0.7455 - loss: 0.5686 - val_accuracy: 0.7357 - val_loss: 0.5922
+Epoch 2/6
+54/54 ━━━━━━━━━━━━━━━━━━━━ 145s 3s/step - accuracy: 0.7605 - loss: 0.5328 - val_accuracy: 0.7577 - val_loss: 0.5688
+Epoch 3/6
+54/54 ━━━━━━━━━━━━━━━━━━━━ 104s 2s/step - accuracy: 0.7553 - loss: 0.5211 - val_accuracy: 0.7357 - val_loss: 0.5569
+Epoch 4/6
+54/54 ━━━━━━━━━━━━━━━━━━━━ 108s 2s/step - accuracy: 0.7533 - loss: 0.5174 - val_accuracy: 0.7269 - val_loss: 0.5484
+Epoch 5/6
+54/54 ━━━━━━━━━━━━━━━━━━━━ 99s 2s/step - accuracy: 0.7525 - loss: 0.5166 - val_accuracy: 0.7313 - val_loss: 0.5569
+Epoch 6/6
+54/54 ━━━━━━━━━━━━━━━━━━━━ 110s 2s/step - accuracy: 0.8037 - loss: 0.4580 - val_accuracy: 0.7048 - val_loss: 0.5637
+Xception patient-level test accuracy: 0.6371

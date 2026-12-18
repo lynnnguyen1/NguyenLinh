@@ -1,0 +1,42 @@
+randomForest 4.7-1.2
+Type rfNews() to see new features/changes/bug fixes.
+
+Attaching package: ‘randomForest’
+
+The following object is masked from ‘package:ggplot2’:
+
+    margin
+
+Training patients: 495 | Test patients: 165
+         CV_Accuracy_Percent
+CART                   78.79
+rf                     82.02
+AdaBoost               82.42
+
+CART cross-validation confusion matrix
+                 Predicted
+Actual            no appendicitis appendicitis
+  no appendicitis             165           58
+  appendicitis                 47          225
+
+rf cross-validation confusion matrix
+                 Predicted
+Actual            no appendicitis appendicitis
+  no appendicitis             173           50
+  appendicitis                 39          233
+
+AdaBoost cross-validation confusion matrix
+                 Predicted
+Actual            no appendicitis appendicitis
+  no appendicitis             176           47
+  appendicitis                 40          232
+
+Best model: AdaBoost 
+                 Predicted
+Actual            no appendicitis appendicitis
+  no appendicitis              57           17
+  appendicitis                 16           75
+
+Test-set metrics (percent)
+   Accuracy Sensitivity Specificity 
+       80.0        82.4        77.0 

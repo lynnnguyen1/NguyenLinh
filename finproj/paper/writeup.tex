@@ -1,0 +1,304 @@
+\documentclass[letterpaper,11pt]{article}
+
+
+%packages - these add different functionality, and there are many more
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage[left=2cm,top=2cm,right=2cm,bottom=1.5cm,head=.5cm,foot=.5cm]{geometry}
+\usepackage{url}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{subfig}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{lineno}
+\usepackage{natbib}
+\usepackage{amsmath}
+\usepackage{authblk}
+\usepackage{xr}
+\usepackage{relsize}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+
+%\input{../paper/writeup.tex}
+%\externaldocument[SI-]{SI}
+\IfFileExists{../paper/NumericResults.tex}{%
+  \input{../paper/NumericResults.tex}%
+}{%
+  \IfFileExists{finproj/paper/NumericResults.tex}{%
+    \input{finproj/paper/NumericResults.tex}%
+  }{%
+    \input{paper/NumericResults.tex}%
+  }%
+}
+
+% Figure paths for builds from the paper, project, or workspace directory.
+\graphicspath{{../results/}{finproj/results/}{results/}%
+              {../data/images/}{finproj/data/images/}{data/images/}}
+
+
+%header material for paper delineated below but not actually run until \maketitle in the main document body
+\title{Prediction of pediatric appendicitis using machine learning methods}
+\date{}
+
+\author[a,*]{Linh Nguyen}
+\author[a]{Daniel C. Reuman}
+
+\affil[a]{Department of Ecology and Evolutionary Biology, University of Kansas}
+\affil[*]{Corresponding author, nguyen.linh.1010@ku.edu}
+
+\begin{document}
+
+%adds linenumbers, good for submitting papers
+\linenumbers
+
+%actually creates the title, affiliations, etc in pdf
+\maketitle
+
+% get abstract
+\begin{abstract}
+Appendicitis is among the most frequent reasons for pediatric abdominal surgery.
+Accurate diagnosis is challenging because it requires combining physical examination,
+laboratory tests, and interpretation of ultrasound images. Machine learning methods
+offer a way to integrate these sources of information. We compared classification
+and regression trees (CART), random forest, and AdaBoost using tabular patient data,
+and used transfer learning with Xception to extract features from ultrasound images and
+then used random forest on those features.
+Among the tabular models, AdaBoost achieved the highest cross-validation accuracy
+(\AdaBoostCVAccuracy) and a held-out test accuracy of \AdaBoostTestAccuracy.
+On the subset of patients with matched ultrasound images, the random forest using
+tabular predictors alone achieved higher accuracy than the model that used 
+features from images only (\TabularRFTestAccuracy{} vs \ImageRFTestAccuracy{}). 
+A neural network with a frozen Xception base achieved
+\XceptionTestAccuracy{} patient-level test accuracy. These results suggest
+that the recorded clinical variables were more informative for classification
+than the ultrasound image representations evaluated in this study. However, it is also
+possible that we did not clean up the image carefully before extracting features.
+
+\end{abstract}
+
+\section{Introduction}\label{section:introduction}
+
+Appendicitis is an emergency inflammation of the appendix and among
+the most frequent reasons for pediatric abdominal surgery. Diagnosis of
+pediatric appendicitis can be challenging and relies on information from
+patient physical examinations, laboratory tests, and visual inspection of
+ultrasound images.
+
+With the development of machine learning methods, multiple sources of
+information can be integrated to predict diagnosis. In this project, we
+aim to predict pediatric appendicitis using demographic information, physical examination results, 
+laboratory tests, and ultrasound data. We also examine whether features 
+extracted directly from ultrasound images improve prediction when combined 
+with tabular patient data using random forest models.
+
+\section{Methods}\label{section:methods}
+\subsection{Dataset and preprocessing}
+The dataset was collected and anonymized by Children's Hospital St. Hedwig
+in Regensburg, Germany (\url{https://arxiv.org/pdf/2302.14460v2}).
+It contains demographic information, physical examination results, laboratory
+tests, clinical scores, and abdominal B-mode ultrasound images.
+
+The raw tabular dataset contained \OriginalPatients{} patients and
+\OriginalColumns{} columns. We treated empty and whitespace-only entries as
+missing values, removed patients with missing sex or diagnosis, and removed
+columns with more than 5\% missing values. We then excluded patients with
+missing values in any retained column. This resulted in \numberpatients{}
+patients with \CleanColumns{} columns. Diagnosis was the response variable.
+Some variables are different types of diagnosis such as 
+management, severity, ultrasound patient identifier, and length of stay, so 
+they were excluded from the predictor set. The resulting \TabularPredictors{}
+predictors included demographic information, clinical findings, laboratory
+measurements, and recorded ultrasound findings (Figure 1)
+
+\begin{figure}[htbp]
+  \centering
+  \subfloat[Diagnosis proportions by sex\label{fig:gender-diagnosis}]{%
+    \includegraphics[height=.28\textheight,width=.48\textwidth,keepaspectratio]{gender_diagnosis.png}%
+  }\hfill
+  \subfloat[Age distribution\label{fig:age-dist}]{%
+    \includegraphics[height=.28\textheight,width=.48\textwidth,keepaspectratio]{age_distribution.png}%
+  }
+  \caption{Demographic characteristics of the cleaned dataset.}
+  \label{fig:eda}
+\end{figure}
+
+\subsection{Classification using tabular data}
+We split the cleaned dataset into training and test sets (75\% and 25\%,
+respectively), make sure that both sets have both diagnoses. The training set consisted of
+\TabularTrainCount{} patients and the test set of \TabularTestCount{} patients.
+We compared CART, random forest, and AdaBoost using
+10-fold cross-validation. CART was pruned
+at the complexity parameter minimizing its internal cross-validation error.
+Random forest was fitted with 500 trees, and AdaBoost used trees with a
+maximum depth of 2. The model with the highest pooled cross-validation
+accuracy was evaluated on the test set. 
+
+\subsection{Transfer learning using ultrasound images}
+We matched the ultrasound images to the cleaned patient records using the
+ultrasound identifier, obtaining \UltrasoundImageCount{} images from
+\ImagePatientCount{} patients. We retained the whole image (as Fig.2), resized it to $299\times299$ pixels,
+converted it to RGB, and scaled the pixel values using Xception preprocessing.
+Image-matched patients were divided into training and test sets, containing
+\ImageTrainCount{} and \ImageTestCount{} patients, respectively, 75:25 split. 
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.50\linewidth]{1_2_Ileitis.png}
+    \caption{Example ultrasound image before preprocessing.}
+    \label{fig:ultrasound}
+\end{figure}
+
+We trained an image classifier using the frozen Xception convolutional
+base (top layer removed), followed by global average pooling, dropout (0.2), and a two-unit
+softmax output layer. 20\% of the image-matched training patients
+were reserved for validation. 
+Adam optimizer and sparse categorical cross-entropy loss for
+\XceptionEpochs{} epochs with a batch size of 16 images was used.
+
+Then, we used Xception to extract features of images. Each image has
+\ImagePredictors{} features, then we averaged these feature vectors to obtain a single
+vector per patient. Three random forests, each with 500 trees, were fitted
+using tabular predictors alone, image features alone, or both sets of predictors.
+
+\section{Results}\label{section:results}
+\subsection{Patient characteristics}
+Of the \numberpatients{} patients in the cleaned dataset,
+\PositivePatients{} had appendicitis and \NegativePatients{} did not.
+There were \FemalePatients{} female and \MalePatients{} male patients.
+Majority of patients were 11 years old, and the proportion
+with appendicitis was higher among male patients (Fig.1).
+
+\subsection{Tabular model performance}
+AdaBoost achieved the highest pooled cross-validation accuracy
+(\AdaBoostCVAccuracy), followed closely by random forest
+(\RFCVAccuracy) and CART (\CARTCVAccuracy).
+Table~\ref{tab:cv} summarizes the pooled predictions.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Pooled 10-fold cross-validation results on the training set}
+  \label{tab:cv}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Model & Accuracy & True negatives & False positives & False negatives & True positives \\
+    \midrule
+    CART & \CARTCVAccuracy & \CARTCVTN & \CARTCVFP & \CARTCVFN & \CARTCVTP \\
+    Random forest & \RFCVAccuracy & \RFCVTN & \RFCVFP & \RFCVFN & \RFCVTP \\
+    AdaBoost & \AdaBoostCVAccuracy & \AdaBoostCVTN & \AdaBoostCVFP & \AdaBoostCVFN & \AdaBoostCVTP \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+As AdaBoost reached the highest accuracy on CV, it was used on test set.
+AdaBoost achieved \AdaBoostTestAccuracy{} accuracy on test set,
+\AdaBoostTestSensitivity{} sensitivity, and \AdaBoostTestSpecificity{}
+specificity. Its confusion matrix can be found in (Figure 3).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.62\linewidth]{appendicitis_test_confusion.png}
+  \caption{Confusion matrix for AdaBoost on the held-out tabular test set.}
+  \label{fig:test-confusion}
+\end{figure}
+
+\subsection{Interpretation of the CART model}
+Although AdaBoost had the highest cross-validation accuracy, 
+CART provides an interpretable of important factors (Fig.~\ref{fig:cart-pruning}).
+The pruned tree first split patients according to whether the appendix was
+visualized on ultrasound, followed by splits on C-reactive protein (CRP)
+and white blood cell count (WBC). 
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.90\linewidth]{appendicitis_cart_tree.png}
+  \caption{Pruned CART fitted to the tabular training dataset.}
+  \label{fig:cart-tree}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.49\linewidth]{appendicitis_cart_pruning.png}
+  \label{fig:cart-pruning}
+\end{figure}
+
+\subsection{Comparison of tabular and image features}
+Among the random forests evaluated on the image-matched test set, the
+tabular-only model achieved the highest accuracy (\TabularRFTestAccuracy)
+and specificity (\TabularRFTestSpecificity).
+The image-only model had \ImageRFTestAccuracy{} accuracy, while the combined
+model had \CombinedRFTestAccuracy{} accuracy (Table~\ref{tab:image-metrics}).
+The combined model had the highest sensitivity (\CombinedRFTestSensitivity).
+However, it classified \CombinedRFTestFP{} patients without appendicitis
+as having appendicitis, compared with \TabularRFTestFP{} for the tabular-only
+model. Thus, adding the extracted ultrasound features increased sensitivity
+but reduced accuracy and specificity in this comparison.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Patient-level test results for the three random forests on the
+  same \ImageTestCount{} image-matched patients.}
+  \label{tab:image-metrics}
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    Predictors & Accuracy & Sensitivity & Specificity & TN & FP & FN & TP \\
+    \midrule
+    Tabular only & \TabularRFTestAccuracy & \TabularRFTestSensitivity & \TabularRFTestSpecificity
+      & \TabularRFTestTN & \TabularRFTestFP & \TabularRFTestFN & \TabularRFTestTP \\
+    Image only & \ImageRFTestAccuracy & \ImageRFTestSensitivity & \ImageRFTestSpecificity
+      & \ImageRFTestTN & \ImageRFTestFP & \ImageRFTestFN & \ImageRFTestTP \\
+    Combined & \CombinedRFTestAccuracy & \CombinedRFTestSensitivity & \CombinedRFTestSpecificity
+      & \CombinedRFTestTN & \CombinedRFTestFP & \CombinedRFTestFN & \CombinedRFTestTP \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Xception image classifier}
+During training of the Xception classification head, training loss decreased
+over the six epochs, whereas validation loss reached a minimum of
+\XceptionMinimumValidationLoss{} at epoch \XceptionMinimumValidationLossEpoch{}
+and increased afterward (Fig.~\ref{fig:xception-history}).
+Validation accuracy peaked at \XceptionPeakValidationAccuracy{} in epoch
+\XceptionPeakValidationEpoch{} and fell to \XceptionValidationAccuracy{}
+at the final epoch. These trends suggest some overfitting. When predictions
+were averaged across ultrasound images for each test patient, the Xception
+classifier achieved \XceptionTestAccuracy{} accuracy, below the accuracy of
+the image-only random forest.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.70\linewidth]{appendicitis_xception_history.png}
+  \caption{Image-level training and validation loss and accuracy for the
+  Xception classification head over \XceptionEpochs{} epochs.}
+  \label{fig:xception-history}
+\end{figure}
+
+\section{Conclusion}\label{section:conclusion}
+We found that machine learning models could predict pediatric appendicitis
+using tabular clinical data with encouraging accuracy. AdaBoost achieved
+\AdaBoostTestAccuracy{} accuracy on the held-out tabular test set. 
+On the smaller image-matched cohort, the
+tabular-only random forest achieved the highest accuracy. Adding image
+features improved sensitivity but reduced specificity and overall accuracy.
+
+The recorded tabular predictors already contained ultrasound findings,
+which may partly explain their predictive performance. In addition, the
+pretrained Xception model was frozen and processed whole ultrasound images, so perhaps
+the preprocessing steps for images influenced feature extraction.
+This makes features learned from natural images may be less effective at capturing
+the relevant anatomy and abnormalities in ultrasound images. 
+
+There are room for improvement. Interpreting CART tree makes me realized
+that our clinical dataframe had bias on that 
+appendix on US column, which should be removed, though. There are missing values so the complete cases
+where a pateint had all clinical and laboratory results along with ultra-sound images
+were somewhat limited compared to the actual database. Future work could evaluate
+ultrasound-specific preprocessing, fine-tuning of the pretrained network (such as try out new model),
+and alternative strategies for integrating image and clinical predictors.
+Further evaluation on independent patients would be needed to establish
+clinical generalizability.
+
+\end{document}
