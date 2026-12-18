@@ -1,3 +1,5 @@
+#CLAUDE>> Lines tagged "#CLAUDE>>" were written by Claude (an AI); lines tagged
+#CLAUDE>> "#DAN>>" were written by Dan. These are learning suggestions only.
 '''
 Make a new script to visualize cases of mismatches in day 3 of gleu cnn  
 also check the misclassified cases
@@ -43,6 +45,10 @@ print("Label mapping: "
     + ", ".join(f"{label}={name}" for label, name in enumerate(class_names))
 )
 
+#CLAUDE>> ISSUE: The header says Ftrl has the highest test accuracy, but your table has it lowest
+#CLAUDE>> (12.51%) and Adagrad highest (63.84%). The log next to this script shows 28x28 images, so
+#CLAUDE>> the choice probably dates from an earlier version. Loading gelu_adagrad.keras here would
+#CLAUDE>> show which fungi are hard for your best model, which is the more useful picture.
 ## load in the trained model 
 model_ftrl = keras.models.load_model(res_dir/"gelu_ftrl.keras")
 if model_ftrl.input_shape[1:] != image_shape:

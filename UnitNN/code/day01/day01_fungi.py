@@ -1,3 +1,5 @@
+#CLAUDE>> Lines tagged "#CLAUDE>>" were written by Claude (an AI); lines tagged
+#CLAUDE>> "#DAN>>" were written by Dan. These are learning suggestions only.
 import os
 os.environ["KERAS_BACKEND"] = "torch"  # must come before importing keras
 
@@ -67,6 +69,9 @@ model1.compile(
 )
 
 # fit model 
+#CLAUDE>> THINK: validation_split=0.2 takes the last 20% of x_train, which was shuffled photo by
+#CLAUDE>> photo. So validation photos share specimens with training photos, while the test set does
+#CLAUDE>> not. That is one reason validation tends to look a little better than test in your tables.
 history1 = model1.fit(
     x_train,
     y_train,
@@ -107,6 +112,10 @@ def history_summary(history):
 # fin result
 history_summary(history1)
 
+#CLAUDE>> THINK: Training 0.4850, validation 0.4763 and test 0.4833 are almost one number, and model 3
+#CLAUDE>> and VGG19 also report exactly 0.4833 on test. What share of y_test is the commonest class?
+#CLAUDE>> Compare np.bincount(y_test) with np.bincount(model1.predict(x_test).argmax(axis=1)). If the
+#CLAUDE>> model answers one class for every image, 48% is just that class's share: the baseline to beat.
 # output - not really high accuracy (but happily that it's not randomly guess)
 # Test loss: 1.3331
 # Test accuracy: 0.4833

@@ -1,3 +1,5 @@
+#CLAUDE>> Lines tagged "#CLAUDE>>" were written by Claude (an AI); lines tagged
+#CLAUDE>> "#DAN>>" were written by Dan. These are learning suggestions only.
 import os
 os.environ["KERAS_BACKEND"] = "torch"  # must come before importing keras
 
@@ -30,6 +32,9 @@ with np.load(data_file) as data:
 
 # Convert RGB to grayscale since pre processed didnt get grayscale
 # this part was written by codex
+#CLAUDE>> THINK: Day 1 fed the dense network RGB; from here it gets grayscale. So model 2 differs from
+#CLAUDE>> the day 1 model in two ways at once (color and dropout), and you cannot tell which one
+#CLAUDE>> changed the result. Changing one thing at a time keeps comparisons readable.
 if x_train.shape[-1] == 3:
     rgb_weights = np.array([[0.299], [0.587], [0.114]], dtype=np.float32)
     x_train = x_train @ rgb_weights
@@ -90,6 +95,9 @@ print(f"Test loss: {test_loss:.4f}")
 print(f"Test accuracy: {test_accuracy:.4f}")
 
 history_summary(history2)
+#CLAUDE>> ISSUE: These pasted numbers are from an earlier run. Your own log (output.txt in this
+#CLAUDE>> folder) and the paper give model 2 test 0.0905 and validation 0.1138. Pasted results go
+#CLAUDE>> stale; the same happened with the 30.74% note in day03_fungi.py (the log there says 50.58%).
 # Test loss: 1.3398
 # Test accuracy: 0.4839
 # Final epoch (30):
@@ -153,6 +161,13 @@ history_summary(history3)
 # Linh's interpretation: surprisingly not better than model 2
 # accuracy on test: 0.4833 vs 0.4839 of the model 2
 
+#CLAUDE>> THINK: Model 2 has training accuracy 0.49 but validation 0.11 and test 0.09, with five
+#CLAUDE>> classes, where blind guessing gets about 0.20. Your figure shows nearly every image called
+#CLAUDE>> H6. A network that says H6 for everything scores exactly H6's share of the data. That is
+#CLAUDE>> collapse onto one class, not overfitting (overfitting needs HIGH training accuracy).
+#CLAUDE>> NOTE: The assignment's error display also asks for the predicted probabilities. Keep
+#CLAUDE>> probs = model2.predict(x_test) and print probs[i] for each case shown; for a collapsed
+#CLAUDE>> model you would see nearly the same five numbers every time. Model 3 is your better model.
 # Sample test images misclassified by model 2 - our best model of day2
 # suggested by codex and I think it looks nice so put it here
 predictions = model2.predict(x_test, verbose=0).argmax(axis=1)

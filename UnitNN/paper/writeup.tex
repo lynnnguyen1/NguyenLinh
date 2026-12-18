@@ -1,3 +1,5 @@
+%CLAUDE>> Lines tagged "%CLAUDE>>" were written by Claude (an AI); lines tagged
+%CLAUDE>> "%DAN>>" were written by Dan. These are learning suggestions only.
 \documentclass[letterpaper,11pt]{article}
 
 
@@ -24,6 +26,9 @@
 
 %\input{../paper/writeup.tex}
 %\externaldocument[SI-]{SI}
+%CLAUDE>> GOOD: Every number in the tables comes from a macro, so nothing is typed into the text.
+%CLAUDE>> NumericResults.tex itself is typed by hand from the logs, though, so it can drift from what
+%CLAUDE>> the code produced. Having the scripts write that file closes the last gap in the chain.
 \IfFileExists{../results/NumericResults.tex}{%
   \input{../results/NumericResults.tex}%
 }{%
@@ -111,6 +116,9 @@ cross-entropy.
 
 \section{Results}\label{section:results}
 
+%CLAUDE>> NOTE: The assignment asks here for the first model, how well it fits, and its history plot.
+%CLAUDE>> You already have all three: the FungiDense macros and day01_fungi/history1.png are in
+%CLAUDE>> results but not used. A few lines and one figure would fill this in.
 \paragraph{Day 1: Preprocessed images}
 - Preprocessed images to RGB scale
 
@@ -158,6 +166,10 @@ Also the history of fitting and optimizing:
   \label{fig:errors}
 \end{figure}
 
+%CLAUDE>> THINK: Predicting H6 for most images is a network that has collapsed onto one class, not
+%CLAUDE>> overfitting. Model 2's 9.05% is below the roughly 20% that guessing gives with five classes,
+%CLAUDE>> which deserves a sentence. This is also where the assignment asks how much room for
+%CLAUDE>> improvement there is.
 In the sample of Model 2 errors (Figure~\ref{fig:errors}), most images were
 predicted as H6, which is completely overfitting. 
 
@@ -263,6 +275,9 @@ and a five-class softmax layer. I trained the new classifier for six epochs
 using Adam optimizer, sparse categorical cross-entropy, and batches of 32 images, with
 0.2 of the training pool reserved for validation. 
 
+%CLAUDE>> ISSUE: In code/day05/output.txt, 62.74% is the validation accuracy after epoch 1, and the
+%CLAUDE>> final 67.41% is higher, so 62.74% is not the peak (the macro file says epochs 4 and 5, the
+%CLAUDE>> text 5 and 6). The test figure also needs the fix described in day05_fungi.py.
 At the final epoch, training accuracy was \VGGNineteenTrainAccuracy{} with a
 loss of \VGGNineteenTrainLoss{}, and validation accuracy was
 \VGGNineteenValidationAccuracy{}. Validation accuracy peaked at
@@ -282,6 +297,9 @@ and loss of \VGGNineteenTestLoss{}.
 
 \section{Conclusion}\label{section:conclusion}
 
+%CLAUDE>> ISSUE: Your table shows the Adadelta and FTRL models at 18.80% and 12.51% on test, far below
+%CLAUDE>> the ReLU CNNs (50.58%, 54.33%) and below guessing, so "did not really do better" undersells
+%CLAUDE>> it. That is your answer to "did the optimizer matter?": very much. "VGG16" should be VGG19.
 CNNs tended to perform better than the grayscale fully connected models
 on test accuracy. The highest test accuracy was \CNNAdagradTestAccuracy{} for
 the GELU CNN trained with Adagrad, compared with \FungiThreeTestAccuracy{} for

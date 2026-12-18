@@ -1,3 +1,5 @@
+#CLAUDE>> Lines tagged "#CLAUDE>>" were written by Claude (an AI); lines tagged
+#CLAUDE>> "#DAN>>" were written by Dan. These are learning suggestions only.
 import json
 import os
 from pathlib import Path
@@ -25,6 +27,12 @@ with np.load(data_file) as data:
     y_test = data["y_test"]
     num_classes = len(data["class_names"])
 
+#CLAUDE>> ISSUE: Only x_train is put back on 0-255 and passed through preprocess_input. x_test reaches
+#CLAUDE>> the evaluate() call further down still in [0,1] and unprocessed, so the network is tested on
+#CLAUDE>> images that look nothing like the ones it trained on. That is the likely reason validation is
+#CLAUDE>> 67% and test is 48.33%. Apply the same two lines to x_test and rerun before comparing models.
+#CLAUDE>> GOOD: Using the application's own preprocess_input, include_top=False and a frozen base is
+#CLAUDE>> transfer learning as taught.
 # Restore the 0–255 RGB scale expected by VGG19 preprocessing.
 x_train *= 255.0
 x_train = keras.applications.vgg19.preprocess_input(x_train)
@@ -56,6 +64,9 @@ model.compile(
     metrics=["accuracy"],
 )
 
+#CLAUDE>> NOTE: VGG19 was trained on 224x224 images. At 32x32, its five pooling steps shrink each
+#CLAUDE>> image to a single 1x1 cell, so little of what it learned can be used. If memory allows,
+#CLAUDE>> larger images for this step alone (even 96x96) would be a fairer test of transfer learning.
 history = model.fit(
     x_train, y_train,
     batch_size=32,
@@ -63,6 +74,9 @@ history = model.fit(
     validation_split=0.2,
 )
 
+#CLAUDE>> ISSUE: res_dir.mkdir(...) is near the bottom of this file, after this savefig. On a fresh
+#CLAUDE>> clone with no results/day05_fungi folder the save fails. Your other scripts call mkdir
+#CLAUDE>> right after defining res_dir; the same here fixes it.
 figure = plot_history(history)
 figure.savefig(res_dir /"history.png", dpi=300)
 plt.close(figure)

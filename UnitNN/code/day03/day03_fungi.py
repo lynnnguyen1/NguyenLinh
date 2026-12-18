@@ -1,3 +1,5 @@
+#CLAUDE>> Lines tagged "#CLAUDE>>" were written by Claude (an AI); lines tagged
+#CLAUDE>> "#DAN>>" were written by Dan. These are learning suggestions only.
 import os
 os.environ["KERAS_BACKEND"] = "torch"  # must come before importing keras
 
@@ -34,6 +36,8 @@ print("Label mapping: "
     + ", ".join(f"{label}={name}" for label, name in enumerate(class_names))
 )
 
+#CLAUDE>> GOOD: One function that compiles, fits, plots and evaluates means all five CNNs are treated
+#CLAUDE>> identically, which is what makes them comparable.
 # make a function to loop thru since we'll try different optimizers
 def fit_and_save(model, name, optimizer):
     model.compile(
@@ -125,6 +129,10 @@ def gelu_cnn():
     ])
     return model
 
+#CLAUDE>> THINK: Adadelta and Ftrl reach 66-68% training accuracy but 24% and 16% validation, while
+#CLAUDE>> Adagrad on the same network gets 66% validation. Check np.bincount of each model's
+#CLAUDE>> predictions (one class again?) and the learning rates, which differ a lot (0.01, 1.0, 0.05).
+#CLAUDE>> As written this compares optimizer plus learning rate, not optimizer alone.
 # different optimizers 
 optimizer_options={
     "gelu_adagrad": keras.optimizers.Adagrad(learning_rate=0.01),

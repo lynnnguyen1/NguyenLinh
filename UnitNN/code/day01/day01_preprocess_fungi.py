@@ -1,3 +1,5 @@
+#CLAUDE>> Lines tagged "#CLAUDE>>" were written by Claude (an AI); lines tagged
+#CLAUDE>> "#DAN>>" were written by Dan. These are learning suggestions only.
 '''
 Actually this preprocess script were made thanks to github copilot and codex
 since I'm not sure how to preprocess fungi images which is so complicated to me
@@ -89,6 +91,8 @@ def main():
                 f"class folder must contain at least two specimens: {class_dir}"
             )
 
+        #CLAUDE>> GOOD: Splitting by specimen is the right call. Several photos of one specimen look alike,
+        #CLAUDE>> so keeping them on one side means the test set really is unseen fungi.
         # Split within each class by specimen to avoid near-duplicate photos in both sets
         # but also have to make sure that a class will be in both train and test sets
         shuffled = rng.permutation(len(group_names))
